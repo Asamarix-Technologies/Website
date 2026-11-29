@@ -1,0 +1,657 @@
+[
+  {
+    "slug": "identity-assurance",
+    "service": "Defensive Cybersecurity",
+    "title": "Identity Assurance Playbook",
+    "scenario": "A membership association is moving its adviser portal to centralized sign-in. A delegated administrator can change group membership. The duty analyst needs proof that privileged changes are both restricted and observable.",
+    "decision": "Approve an initial pilot of two administrative roles after both control owners demonstrate recovery access and alert delivery.",
+    "framework": "NIST CSF 2.0 • PR.AA guides access controls. DE.CM guides monitoring. RS.MA guides incident handling. The records below identify the evidence used to review each outcome.",
+    "source": "NIST Cybersecurity Framework",
+    "link": "https://www.nist.gov/cyberframework",
+    "tabs": [
+      [
+        "Baseline",
+        [
+          "ID",
+          "Control",
+          "Scope",
+          "Expected setting",
+          "Verification",
+          "Owner",
+          "Status",
+          "Evidence"
+        ],
+        [
+          [
+            "CFG-01",
+            "Privileged access",
+            "Portal administrators",
+            "Named accounts with phishing-resistant MFA",
+            "Review two effective role assignments and sign-in policy export",
+            "Identity lead",
+            "Verified",
+            "EV-01"
+          ],
+          [
+            "CFG-02",
+            "Alert routing",
+            "Directory audit stream",
+            "Send role changes to duty queue within 5 minutes",
+            "Approve one pilot membership change and time receipt",
+            "SOC lead",
+            "Open",
+            "EV-02"
+          ],
+          [
+            "CFG-03",
+            "Recovery access",
+            "Emergency administrator",
+            "Separate custody and monitored use",
+            "Witness recovery sign-in and alert before pilot approval",
+            "Service owner",
+            "Pending",
+            "EV-03"
+          ]
+        ],
+        "Accept the baseline after an independent reviewer signs the effective policy export, routing result and recovery record."
+      ],
+      [
+        "Runbook Revision",
+        [
+          "ID",
+          "Trigger",
+          "Prior instruction",
+          "Revised action",
+          "Escalation",
+          "Owner",
+          "Status",
+          "Evidence"
+        ],
+        [
+          [
+            "RB-01",
+            "Role change without approved ticket",
+            "Review at end of day",
+            "Compare actor and group against change record within 10 minutes",
+            "Page identity lead if approval cannot be established",
+            "Duty analyst",
+            "Approved",
+            "EV-04"
+          ],
+          [
+            "RB-02",
+            "Emergency identity used",
+            "Inform service desk",
+            "Confirm custodian and service ticket through known contact; retain audit event",
+            "Incident lead reviews within 15 minutes",
+            "Duty lead",
+            "Approved",
+            "EV-05"
+          ],
+          [
+            "RB-03",
+            "No pilot alert after 5 minutes",
+            "Retry change",
+            "Verify audit ingestion and paging destination; pause rollout",
+            "Escalate to SOC lead and retain event ID",
+            "Duty analyst",
+            "Open",
+            "EV-02"
+          ]
+        ],
+        "Exercise RB-01 with the on-call analyst. Record acknowledgment time, escalation decision and the revision approved for the duty handbook."
+      ]
+    ]
+  },
+  {
+    "slug": "research-platform",
+    "service": "Systems Administration",
+    "title": "Research Platform Change Record",
+    "scenario": "A research institute is updating the metadata index behind its digital collection. Public catalogue searches can continue on the replica while the maintainer upgrades the primary index.",
+    "decision": "Authorize the window only after a rehearsal restores a known collection and the librarian verifies the search result.",
+    "framework": "NIST CSF 2.0 • ID.AM supports inventory. PR.PS guides platform maintenance and RC.RP guides recovery execution.",
+    "source": "NIST Cybersecurity Framework",
+    "link": "https://www.nist.gov/cyberframework",
+    "tabs": [
+      [
+        "Inventory",
+        [
+          "ID",
+          "Service",
+          "Environment",
+          "Role",
+          "Dependency",
+          "Owner",
+          "Recovery target",
+          "Status"
+        ],
+        [
+          [
+            "AST-01",
+            "Collection index",
+            "Pilot",
+            "Primary search node",
+            "Snapshot store AST-03",
+            "Platform lead",
+            "Restore within 30 min",
+            "In scope"
+          ],
+          [
+            "AST-02",
+            "Catalogue reader",
+            "Pilot",
+            "Read replica",
+            "Primary index AST-01",
+            "Library systems",
+            "Resume queries within 5 min",
+            "In scope"
+          ],
+          [
+            "AST-03",
+            "Snapshot store",
+            "Shared",
+            "Recovery dependency",
+            "Storage team",
+            "Storage lead",
+            "Last verified snapshot under 4 hours",
+            "Dependency"
+          ]
+        ],
+        "Confirm owner and recovery objective for each asset. Shared dependencies require a named contact before maintenance."
+      ],
+      [
+        "Maintenance",
+        [
+          "ID",
+          "Asset ID",
+          "Window UTC",
+          "Task",
+          "Pass condition",
+          "Stop condition",
+          "Owner",
+          "Status"
+        ],
+        [
+          [
+            "MT-01",
+            "AST-01",
+            "09:00–09:10",
+            "Freeze writes and record last indexed accession",
+            "Replica returns sentinel accession CAT-17",
+            "Replica stale or query unavailable",
+            "Platform lead",
+            "Approved"
+          ],
+          [
+            "MT-02",
+            "AST-01",
+            "09:10–09:25",
+            "Apply approved index update",
+            "Sentinel title and collection count match baseline",
+            "Count differs or 09:25 reached without approval",
+            "Index engineer",
+            "Approved"
+          ]
+        ],
+        "The change lead must reserve the final 30 minutes of the window for restore and verification."
+      ],
+      [
+        "Change Log",
+        [
+          "ID",
+          "Task ID",
+          "Before",
+          "After",
+          "Actual UTC",
+          "Outcome",
+          "Approver",
+          "Evidence"
+        ],
+        [
+          [
+            "CH-01",
+            "MT-01",
+            "Writes enabled",
+            "Writes paused at accession CAT-24",
+            "09:08",
+            "Replica answered CAT-17",
+            "Duty lead",
+            "EV-11"
+          ],
+          [
+            "CH-02",
+            "MT-02",
+            "Index release R4",
+            "Index release R5",
+            "09:19",
+            "Baseline of 4800 records matched",
+            "Duty lead",
+            "EV-12"
+          ]
+        ],
+        "Attach before and after state to the task ID and record who authorized the release or rollback."
+      ],
+      [
+        "Handover",
+        [
+          "ID",
+          "Asset ID",
+          "Verification",
+          "Recovery action",
+          "Acceptance",
+          "Receiving owner",
+          "Status",
+          "Evidence"
+        ],
+        [
+          [
+            "HO-01",
+            "AST-01",
+            "Verify 4800 records and sentinel title",
+            "Restore signed pre-change snapshot and rebuild local index",
+            "Two checks pass before reopening writes",
+            "Platform on-call",
+            "Accepted",
+            "EV-13"
+          ],
+          [
+            "HO-02",
+            "AST-02",
+            "Compare newest accession after replication",
+            "Keep reader on verified snapshot and page platform lead",
+            "New accession visible within 5 minutes",
+            "Library systems",
+            "Pending",
+            "EV-14"
+          ]
+        ],
+        "The receiving owner records the first post-window check and accepts custody after replication catches up."
+      ]
+    ]
+  },
+  {
+    "slug": "support-launch",
+    "service": "IT Project Management",
+    "title": "Member Support Launch Plan",
+    "scenario": "A professional society is replacing its shared support mailbox with a case-management service. The pilot covers one support team, including intake, assignment and handover to the service desk.",
+    "decision": "Release the pilot only when routing is reconciled, a service owner is available and the existing intake route can be restored.",
+    "framework": "Delivery controls • predecessor-based planning, owned risks, dated decisions, evidence-based release gates and explicit transfer of support ownership.",
+    "source": "Asamarix delivery method",
+    "link": null,
+    "tabs": [
+      [
+        "Project Plan",
+        [
+          "ID",
+          "Milestone",
+          "Predecessor",
+          "Due",
+          "Owner",
+          "Deliverable",
+          "Status"
+        ],
+        [
+          [
+            "PM-01",
+            "Agree routing and scope",
+            "None",
+            "Day 2",
+            "Sponsor",
+            "Signed pilot charter",
+            "Complete"
+          ],
+          [
+            "PM-02",
+            "Rehearse intake and fallback",
+            "PM-01",
+            "Day 5",
+            "Service lead",
+            "Comparison ledger for 12 synthetic cases",
+            "Complete"
+          ],
+          [
+            "PM-03",
+            "Open pilot intake",
+            "PM-02",
+            "Day 7",
+            "Sponsor",
+            "Decision DEC-01 with readiness evidence",
+            "Pending"
+          ]
+        ],
+        "The sponsor releases the pilot only after its predecessor is complete and all mandatory gates have passed."
+      ],
+      [
+        "Risk Register",
+        [
+          "ID",
+          "Condition",
+          "Likelihood",
+          "Impact",
+          "Treatment",
+          "Trigger",
+          "Owner",
+          "Status"
+        ],
+        [
+          [
+            "R-01",
+            "Messages arrive through both channels",
+            "Medium",
+            "High",
+            "Deduplicate by message reference",
+            "More than one case for a message",
+            "Service lead",
+            "Open"
+          ],
+          [
+            "R-02",
+            "After-hours coverage gap",
+            "Low",
+            "High",
+            "Confirm secondary duty contact",
+            "Acknowledgment exceeds 15 minutes",
+            "Support lead",
+            "Open"
+          ]
+        ],
+        "Escalate an observed trigger at the daily pilot review. Record a decision ID when accepting residual exposure."
+      ],
+      [
+        "Decisions",
+        [
+          "ID",
+          "Related ID",
+          "Options",
+          "Decision",
+          "Rationale",
+          "Authority",
+          "Review date",
+          "Status"
+        ],
+        [
+          [
+            "DEC-01",
+            "PM-03",
+            "Full rollout or one-team pilot",
+            "One-team pilot subject to gates",
+            "Bounds manual reconciliation workload",
+            "Sponsor",
+            "Day 7",
+            "Conditional"
+          ],
+          [
+            "DEC-02",
+            "R-01",
+            "Disable old inbox or monitor both",
+            "Retain monitored fallback",
+            "Allows rollback without losing receipts",
+            "Service owner",
+            "Day 10",
+            "Approved"
+          ]
+        ],
+        "Retain the rejected option, rationale and decision authority. Reopen the decision if the stated assumption changes."
+      ],
+      [
+        "Readiness",
+        [
+          "ID",
+          "Gate",
+          "Threshold",
+          "Observed",
+          "Evidence",
+          "Owner",
+          "Status"
+        ],
+        [
+          [
+            "G-01",
+            "Routing reconciliation",
+            "12 of 12 cases assigned once",
+            "12 of 12",
+            "EV-21",
+            "QA lead",
+            "Passed"
+          ],
+          [
+            "G-02",
+            "Support acknowledgment",
+            "Under 15 minutes",
+            "Drill booked",
+            "EV-22 pending",
+            "Support lead",
+            "Pending"
+          ]
+        ],
+        "A pending mandatory gate holds the launch. The chair timestamps the go or hold decision."
+      ],
+      [
+        "Transition",
+        [
+          "ID",
+          "Period",
+          "Task",
+          "Receiving team",
+          "Escalation",
+          "Exit criterion",
+          "Status"
+        ],
+        [
+          [
+            "TR-01",
+            "Days 7–9",
+            "Compare intake against queue twice daily",
+            "Service desk",
+            "Page service lead on any unmatched item",
+            "Two consecutive clean reconciliations",
+            "Planned"
+          ],
+          [
+            "TR-02",
+            "Day 10",
+            "Transfer queue and rota ownership",
+            "Support lead",
+            "Retain launch team if secondary contact unavailable",
+            "Duty lead signs roster and evidence ledger",
+            "Pending"
+          ]
+        ],
+        "End hypercare once the receiving team signs the exit criteria and takes ownership of unresolved incidents."
+      ]
+    ]
+  },
+  {
+    "slug": "facilities-bridge",
+    "service": "Integration and Automation",
+    "title": "Facilities Work Order Bridge",
+    "scenario": "A campus service desk accepts lighting and climate-control requests over REST. Its maintenance system exposes a SOAP operation. A versioned mapping ties one service-desk request to one maintenance order.",
+    "decision": "Accept the bridge after the positive fixture maps exactly, duplicate delivery is reconciled and a maintainer demonstrates the timeout procedure.",
+    "framework": "OpenAPI 3.1 defines the intake contract. WSDL 1.1 and XSD define the SOAP exchange. OWASP REST guidance and RFC 8725 inform the JWT validation profile.",
+    "source": "OWASP REST Security Cheat Sheet",
+    "link": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+    "tabs": [
+      [
+        "Mapping",
+        [
+          "ID",
+          "REST field",
+          "SOAP element",
+          "Rule",
+          "Owner",
+          "Evidence"
+        ],
+        [
+          [
+            "MAP-01",
+            "requestId",
+            "ExternalId",
+            "Copy unchanged and use as correlation key",
+            "Integration lead",
+            "T-01"
+          ],
+          [
+            "MAP-02",
+            "siteCode",
+            "Site",
+            "Preserve three uppercase letters",
+            "Facilities lead",
+            "T-01"
+          ],
+          [
+            "MAP-03",
+            "category",
+            "Trade",
+            "lighting becomes ELEC and climate becomes HVAC",
+            "Maintenance owner",
+            "T-01"
+          ],
+          [
+            "MAP-04",
+            "priority",
+            "Queue",
+            "routine becomes NORMAL and urgent becomes HIGH",
+            "Service lead",
+            "T-01"
+          ]
+        ],
+        "Version every change to the enumeration map and review both systems before adding an allowed value."
+      ],
+      [
+        "Test Ledger",
+        [
+          "ID",
+          "Scenario",
+          "Input",
+          "Expected result",
+          "Evidence",
+          "Owner",
+          "Status"
+        ],
+        [
+          [
+            "T-01",
+            "Normal request",
+            "request.json",
+            "SOAP body matches soap-request.xml and XSD",
+            "Offline contract check",
+            "QA lead",
+            "Verified"
+          ],
+          [
+            "T-02",
+            "Duplicate same content",
+            "Submit same ID and values twice",
+            "Replay prior receipt without another order",
+            "Staging receipt count",
+            "Integration lead",
+            "Planned"
+          ],
+          [
+            "T-03",
+            "ID conflict",
+            "Reuse ID with different priority",
+            "HTTP 409 with conflict code",
+            "Staging ledger",
+            "QA lead",
+            "Planned"
+          ],
+          [
+            "T-04",
+            "Downstream timeout",
+            "Acknowledgment unavailable",
+            "Hold for reconciliation by ExternalId before replay",
+            "Exception record EX-01",
+            "Duty lead",
+            "Planned"
+          ]
+        ],
+        "Record actual downstream counts as well as response codes before production acceptance."
+      ],
+      [
+        "Exceptions",
+        [
+          "ID",
+          "Signal",
+          "First action",
+          "Retry rule",
+          "Escalation",
+          "Owner",
+          "Status"
+        ],
+        [
+          [
+            "EX-01",
+            "Downstream acknowledgment timed out",
+            "Search maintenance ledger for ExternalId",
+            "Replay only after destination confirms absence",
+            "Duty lead after 10 minutes",
+            "Integration on-call",
+            "Open"
+          ],
+          [
+            "EX-02",
+            "Invalid trade or site",
+            "Hold record and retain field error",
+            "Correct source mapping after approval",
+            "Route to data steward",
+            "Service desk",
+            "Planned"
+          ],
+          [
+            "EX-03",
+            "Same ID with changed content",
+            "Return conflict and compare stored request",
+            "Block automatic replay",
+            "Escalate to source owner",
+            "Integration lead",
+            "Planned"
+          ]
+        ],
+        "Preserve the correlation ID, owner and decision. Redact tokens from incident evidence."
+      ],
+      [
+        "Operator Guide",
+        [
+          "ID",
+          "When",
+          "Procedure",
+          "Evidence",
+          "Escalate if",
+          "Owner",
+          "Status"
+        ],
+        [
+          [
+            "OP-01",
+            "Start of shift",
+            "Compare accepted REST receipts with SOAP acknowledgments",
+            "Record pending count and oldest request ID",
+            "Oldest pending above 10 minutes",
+            "Duty analyst",
+            "Scheduled"
+          ],
+          [
+            "OP-02",
+            "Approved replay",
+            "Check destination by ExternalId and acquire queue ownership before replay",
+            "Attach destination lookup and final work order ID",
+            "Another owner holds record or state is uncertain",
+            "Integration on-call",
+            "Scheduled"
+          ],
+          [
+            "OP-03",
+            "Credential rollover",
+            "Verify new issuer key in staging then confirm expected audience and scope",
+            "Record key ID and signed verification result only",
+            "Unknown key or issuer mismatch",
+            "Identity owner",
+            "Scheduled"
+          ]
+        ],
+        "Transfer the reconciliation ledger and unresolved exceptions to the next shift with named owners."
+      ]
+    ]
+  }
+]

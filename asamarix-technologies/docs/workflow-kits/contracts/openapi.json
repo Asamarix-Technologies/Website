@@ -1,0 +1,180 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Asamarix Campus Work Orders",
+    "version": "1.0.0",
+    "description": "Synthetic reference contract. \u00a9 Asamarix Technologies. See README.md."
+  },
+  "servers": [
+    {
+      "url": "https://facilities.example.invalid/v1"
+    }
+  ],
+  "paths": {
+    "/work-orders": {
+      "post": {
+        "operationId": "acceptWorkOrder",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Require workorders.write. Atomically reserve requestId per authenticated institution and persist canonical content with an outbox record. Identical replay returns the prior receipt. A conflicting body returns 409.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkOrder"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably queued, including matching replay. Polling is outside this contract.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid bearer token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Required workorders.write scope absent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Same requestId with different content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Queue unavailable; no acceptance recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "WorkOrder": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^REQ-[0-9]{6}$"
+          },
+          "siteCode": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "lighting",
+              "climate"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "routine",
+              "urgent"
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "siteCode",
+          "category",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^REQ-[0-9]{6}$"
+          },
+          "state": {
+            "type": "string",
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "requestId",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_REQUEST",
+              "UNAUTHORIZED",
+              "INSUFFICIENT_SCOPE",
+              "ID_CONFLICT",
+              "UNAVAILABLE"
+            ]
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:asamarix:facilities:v1" targetNamespace="urn:asamarix:facilities:v1" elementFormDefault="qualified">
+  <xs:annotation><xs:documentation>Asamarix Technologies | Campus work orders v1 | Synthetic reference</xs:documentation></xs:annotation>
+  <xs:simpleType name="RequestId"><xs:restriction base="xs:string"><xs:length value="10"/><xs:pattern value="REQ-[0-9]{6}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="SiteCode"><xs:restriction base="xs:string"><xs:length value="3"/><xs:pattern value="[A-Z]{3}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="TradeCode"><xs:restriction base="xs:string"><xs:enumeration value="ELEC"/><xs:enumeration value="HVAC"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="QueueCode"><xs:restriction base="xs:string"><xs:enumeration value="NORMAL"/><xs:enumeration value="HIGH"/></xs:restriction></xs:simpleType>
+  <xs:element name="CreateWorkOrder"><xs:complexType><xs:sequence>
+    <xs:element name="ExternalId" type="tns:RequestId"/><xs:element name="Site" type="tns:SiteCode"/>
+    <xs:element name="Trade" type="tns:TradeCode"/><xs:element name="Queue" type="tns:QueueCode"/>
+  </xs:sequence></xs:complexType></xs:element>
+  <xs:element name="CreateWorkOrderResponse"><xs:complexType><xs:sequence>
+    <xs:element name="ExternalId" type="tns:RequestId"/><xs:element name="WorkOrderId" type="xs:positiveInteger"/>
+  </xs:sequence></xs:complexType></xs:element>
+</xs:schema>

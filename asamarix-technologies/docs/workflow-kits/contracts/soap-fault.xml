@@ -1,0 +1,3 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:asamarix:facilities:v1">
+  <s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Site is outside the configured maintenance portfolio.</faultstring></s:Fault></s:Body>
+</s:Envelope>

@@ -1,0 +1,5 @@
+jsonschema>=4.20,<5
+lxml>=5,<7
+PyJWT[crypto]>=2.10,<3
+openapi-spec-validator>=0.7,<0.9
+zeep>=4.3,<5

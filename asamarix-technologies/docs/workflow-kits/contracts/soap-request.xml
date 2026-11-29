@@ -1,0 +1,3 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:asamarix:facilities:v1">
+  <s:Body><m:CreateWorkOrder><m:ExternalId>REQ-000174</m:ExternalId><m:Site>ART</m:Site><m:Trade>ELEC</m:Trade><m:Queue>HIGH</m:Queue></m:CreateWorkOrder></s:Body>
+</s:Envelope>
