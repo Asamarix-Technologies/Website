@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:asamarix:facilities:service:v1" xmlns:msg="urn:asamarix:facilities:v1" targetNamespace="urn:asamarix:facilities:service:v1" name="CampusMaintenance">
+  <documentation>Asamarix Technologies | Campus maintenance, SOAP 1.1 document/literal</documentation>
+  <types><xs:schema targetNamespace="urn:asamarix:facilities:service:v1"><xs:import namespace="urn:asamarix:facilities:v1" schemaLocation="work-order.xsd"/></xs:schema></types>
+  <message name="CreateIn"><part name="parameters" element="msg:CreateWorkOrder"/></message>
+  <message name="CreateOut"><part name="parameters" element="msg:CreateWorkOrderResponse"/></message>
+  <portType name="MaintenancePort"><operation name="CreateWorkOrder"><input message="tns:CreateIn"/><output message="tns:CreateOut"/></operation></portType>
+  <binding name="MaintenanceBinding" type="tns:MaintenancePort"><soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/><operation name="CreateWorkOrder"><soap:operation soapAction="urn:asamarix:facilities:CreateWorkOrder"/><input><soap:body use="literal"/></input><output><soap:body use="literal"/></output></operation></binding>
+  <service name="Maintenance"><port name="Maintenance" binding="tns:MaintenanceBinding"><soap:address location="https://maintenance.example.invalid/soap"/></port></service>
+</definitions>
