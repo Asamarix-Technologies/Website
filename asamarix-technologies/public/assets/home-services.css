@@ -1,0 +1,29 @@
+.home-services.section {
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+}
+.home-services .service-links {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.home-services .service-links li {
+  border-top: 2px solid #a7c5df;
+  padding-top: .8rem;
+}
+.home-services .service-links a {
+  padding: .15rem 0 .45rem;
+  line-height: 1.3;
+}
+.home-services .service-links a:hover,
+.home-services .service-links a:focus-visible {
+  text-decoration: underline;
+}
+.home-services .service-links p {
+  font-size: .96rem;
+  line-height: 1.5;
+}
+@media (max-width: 64rem) {
+  .home-services .service-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 38rem) {
+  .home-services .service-links { grid-template-columns: 1fr; gap: .95rem; }
+}
