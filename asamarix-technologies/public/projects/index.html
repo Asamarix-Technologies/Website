@@ -38,55 +38,43 @@
       </nav>
     </header>
     <section id="featured-projects" class="case-hero" aria-label="Featured projects" aria-roledescription="carousel" tabindex="-1">
-      <div class="wrap">
-        <div class="feature-controls" hidden>
-          <span id="slide-position" aria-live="off"></span>
-          <div class="slide-buttons">
-            <button type="button" id="rotation" aria-controls="project-slides" aria-label="Pause slideshow">Pause</button>
-            <button type="button" id="previous-slide" aria-controls="project-slides" aria-label="Previous project">←</button>
-            <button type="button" id="next-slide" aria-controls="project-slides" aria-label="Next project">→</button>
-          </div>
-        </div>
+      <div class="wrap feature-stage">
         <div class="project-slides" id="project-slides" tabindex="0" role="group" aria-label="Project slides">
           <div class="feature-slide" role="group" aria-roledescription="slide" aria-labelledby="feature-holosheaf">
-            <div>
+            <div class="feature-copy">
               <p class="eyebrow">Collector software · Public alpha</p>
               <h2 id="feature-holosheaf"><a href="#holosheaf">HoloSheaf</a></h2>
-              <p class="lede">Follow a Pokémon card from purchase to sale. HoloSheaf shows collectors what they own, which copies have a recent price, and what they earned after fees.</p>
+              <p class="lede">Compare English and Japanese Pokémon cards side by side. Collectors can identify the exact printing, track the copies they own, and see what each sale earned after fees.</p>
               <div class="case-actions">
-                <a class="button" href="#holosheaf" aria-label="Read the HoloSheaf case study">Read case study <span aria-hidden="true">↓</span></a>
+                <a class="button" href="#holosheaf" aria-label="Read the HoloSheaf case study">Read case study</a>
                 <a href="https://alpha.holosheaf.com/discover">Explore the alpha</a>
               </div>
             </div>
-            <figure class="sale-example">
-              <figcaption>A single-card sale <span>Verified in a local browser test · USD</span></figcaption>
-              <dl>
-                <div><dt>Sale price</dt><dd>$5.25</dd></div>
-                <div><dt>Original purchase</dt><dd>−$3.25</dd></div>
-                <div><dt>Selling fees</dt><dd>−$0.50</dd></div>
-                <div class="sale-result"><dt>Realized gain</dt><dd>+$1.50</dd></div>
-              </dl>
+            <figure class="project-preview">
+              <figcaption>alpha.holosheaf.com</figcaption>
+              <img src="/assets/holosheaf-card-comparison.webp" width="952" height="725" alt="HoloSheaf comparing English and Japanese Charizard ex printings, with collector numbers and market prices.">
             </figure>
           </div>
           <div class="feature-slide" role="group" aria-roledescription="slide" aria-labelledby="feature-website">
-            <div>
+            <div class="feature-copy">
               <p class="eyebrow">Web engineering · Cloudflare Pages</p>
               <h2 id="feature-website"><a href="#website">Company Website</a></h2>
-              <p class="lede">Most of this site can be served as a file. Sending an inquiry needs a server. Asamarix built a dedicated contact function so the team can update public pages independently of email delivery.</p>
+              <p class="lede">Asamarix publishes its consulting work as static pages. A dedicated contact function verifies each inquiry before delivering it to the team’s inbox.</p>
               <div class="case-actions">
-                <a class="button" href="#website" aria-label="Read the Company Website case study">Read case study <span aria-hidden="true">↓</span></a>
+                <a class="button" href="#website" aria-label="Read the Company Website case study">Read case study</a>
                 <a href="/">Visit the homepage</a>
               </div>
             </div>
-            <figure class="inquiry-example">
-              <figcaption>How an inquiry reaches us</figcaption>
-              <ol>
-                <li><strong>Contact form</strong><span>A visitor submits a project inquiry.</span></li>
-                <li><strong>Pages Function</strong><span>The server validates the fields and verifies Turnstile.</span></li>
-                <li><strong>Team inbox</strong><span>The function sends a plain-text message to the team.</span></li>
-              </ol>
+            <figure class="project-preview">
+              <figcaption>asamarix.com</figcaption>
+              <img src="/assets/asamarix-homepage.webp" width="1080" height="700" alt="Asamarix homepage with the consulting services introduction and Discuss an Engagement button.">
             </figure>
           </div>
+        </div>
+        <div class="feature-controls" hidden>
+          <button type="button" id="previous-slide" aria-controls="project-slides" aria-label="Previous project"><span aria-hidden="true"></span></button>
+          <button type="button" id="next-slide" aria-controls="project-slides" aria-label="Next project"><span aria-hidden="true"></span></button>
+          <span id="slide-position" aria-live="off"></span>
         </div>
       </div>
     </section>

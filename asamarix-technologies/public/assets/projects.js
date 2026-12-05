@@ -3,12 +3,10 @@ const track = document.querySelector('#project-slides');
 const slides = Array.from(track.children);
 const projectLinks = document.querySelectorAll('.projects-heading nav a');
 const controls = carousel.querySelector('.feature-controls');
-const rotation = document.querySelector('#rotation');
 const position = document.querySelector('#slide-position');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let rotating = !reducedMotion.matches;
 let inView = false;
-let hovered = false;
+let pointerDown = false;
 let timer;
 
 function currentSlide() {
@@ -17,7 +15,7 @@ function currentSlide() {
 
 function updatePosition() {
   const current = currentSlide();
-  position.textContent = `Featured project ${current + 1} of ${slides.length}`;
+  position.textContent = `${current + 1} of ${slides.length}`;
   slides.forEach((slide, index) => { slide.inert = index !== current; });
 }
 
@@ -31,25 +29,19 @@ function showSlide(index, animate = true) {
 
 function scheduleRotation() {
   clearTimeout(timer);
-  if (rotating && inView && !hovered && !document.hidden) {
+  const keyboardFocus = carousel.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+  position.setAttribute('aria-live', keyboardFocus ? 'polite' : 'off');
+  if (inView && !pointerDown && !keyboardFocus && !document.hidden && !reducedMotion.matches) {
     timer = setTimeout(() => {
       showSlide(currentSlide() + 1);
       scheduleRotation();
-    }, 9000);
+    }, 7000);
   }
 }
 
-function setRotation(enabled) {
-  rotating = enabled;
-  rotation.textContent = enabled ? 'Pause' : 'Play';
-  rotation.setAttribute('aria-label', enabled ? 'Pause slideshow' : 'Play slideshow');
-  position.setAttribute('aria-live', enabled ? 'off' : 'polite');
-  scheduleRotation();
-}
-
 function step(direction) {
-  setRotation(false);
   showSlide(currentSlide() + direction);
+  scheduleRotation();
 }
 
 function syncProject() {
@@ -62,13 +54,12 @@ function syncProject() {
   if (panel) {
     const index = slides.findIndex(slide => slide.querySelector('.button').hash === '#' + panel.id);
     if (index >= 0) showSlide(index, false);
-    setRotation(false);
+    scheduleRotation();
   }
 }
 
 document.querySelector('#previous-slide').addEventListener('click', () => step(-1));
 document.querySelector('#next-slide').addEventListener('click', () => step(1));
-rotation.addEventListener('click', () => setRotation(!rotating));
 track.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
@@ -79,32 +70,29 @@ track.addEventListener('scroll', () => {
   if (!slides[currentSlide()].inert) return;
   updatePosition();
 }, { passive: true });
-track.addEventListener('pointerdown', () => setRotation(false), { passive: true });
-track.addEventListener('wheel', event => {
-  if (event.deltaX || event.shiftKey) setRotation(false);
-}, { passive: true });
-carousel.addEventListener('focusin', event => {
-  if (event.target !== rotation || rotation.matches(':focus-visible')) setRotation(false);
-});
-carousel.addEventListener('pointerenter', event => {
-  hovered = event.pointerType === 'mouse';
+track.addEventListener('scrollend', scheduleRotation);
+carousel.addEventListener('pointerdown', () => {
+  pointerDown = true;
   scheduleRotation();
 });
-carousel.addEventListener('pointerleave', () => {
-  hovered = false;
+function releasePointer() {
+  if (!pointerDown) return;
+  pointerDown = false;
   scheduleRotation();
-});
+}
+window.addEventListener('pointerup', releasePointer);
+window.addEventListener('pointercancel', releasePointer);
+window.addEventListener('blur', releasePointer);
+carousel.addEventListener('focusin', scheduleRotation);
+carousel.addEventListener('focusout', () => queueMicrotask(scheduleRotation));
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
   scheduleRotation();
 }).observe(carousel);
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) setRotation(false);
-});
+reducedMotion.addEventListener('change', scheduleRotation);
 document.addEventListener('visibilitychange', scheduleRotation);
 window.addEventListener('hashchange', syncProject);
 
 controls.hidden = false;
-setRotation(rotating);
 syncProject();
 updatePosition();
