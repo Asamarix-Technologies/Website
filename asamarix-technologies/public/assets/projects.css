@@ -12,33 +12,82 @@
 }
 
 .projects-heading h1 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
+.projects-heading nav { gap: .5rem; }
+.projects-heading nav a {
+  padding: .6rem 1.1rem;
+  border: 1px solid #9bb2c9;
+  border-radius: .45rem;
+  background: #f6f9fc;
+  color: var(--navy);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.projects-heading nav a:is(:hover, [aria-current]) {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: var(--white);
+}
 .case-hero {
   border-block: 1px solid var(--line);
-  background: var(--pale-blue);
+  background: linear-gradient(115deg, #f5f9fd, #e5eff8);
+  padding-block: 1rem clamp(1rem, 3vw, 2.5rem);
 }
-
-.case-hero-inner {
+.project-slides {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #839db9 transparent;
+  scrollbar-width: thin;
+}
+.feature-controls:not([hidden]) + .project-slides { scrollbar-width: none; }
+.feature-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1rem, 2.8vw, 2.5rem) .35rem;
 }
-
 .case-hero h2 {
-  font-size: clamp(3.2rem, 7vw, 5.5rem);
+  font-size: clamp(2.7rem, 5.8vw, 4.6rem);
   letter-spacing: -.055em;
 }
-
+.case-hero h2 a { color: inherit; text-decoration: none; }
+.case-hero h2 a:hover { text-decoration: underline; text-decoration-thickness: .055em; }
+.feature-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid #c8d8e6;
+}
+.feature-controls { color: var(--slate); font-size: .95rem; font-weight: 650; }
+.slide-buttons { display: flex; gap: .4rem; }
+.slide-buttons button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: .6rem;
+  border: 1px solid #91a9c0;
+  border-radius: .4rem;
+  background: var(--white);
+  color: var(--blue-dark);
+  font: inherit;
+  cursor: pointer;
+}
+.slide-buttons button:hover { background: var(--blue-dark); color: var(--white); }
 .case-actions { margin-top: 1.5rem; }
-.sale-example {
+.case-actions .button span { margin-inline-start: .4rem; }
+.sale-example, .inquiry-example {
   padding: clamp(1.35rem, 3vw, 2.25rem);
   border-radius: .65rem;
   color: var(--white);
   background: var(--navy);
 }
 
-.sale-example figcaption { font-size: 1.35rem; font-weight: 650; }
+.sale-example figcaption, .inquiry-example figcaption { font-size: 1.35rem; font-weight: 650; }
 .sale-example figcaption span {
   display: block;
   margin-top: .15rem;
@@ -65,7 +114,34 @@
 }
 
 .sale-result dd { color: #aee9d7; font-size: 1.65rem; }
-.case-body { border-bottom: 1px solid var(--line); }
+.inquiry-example { background: #163e45; }
+.inquiry-example ol { padding-inline-start: 1.55rem; margin: 1.1rem 0 0; }
+.inquiry-example li { padding-inline-start: .35rem; }
+.inquiry-example li + li { margin-top: .65rem; }
+.inquiry-example li::marker { color: #abddcd; font-weight: 650; }
+.inquiry-example li span { display: block; color: #d0e6e5; font-size: .95rem; }
+.project-panels { padding-block: clamp(2rem, 5vw, 4rem); }
+.project-panel {
+  border: 1px solid var(--line);
+  border-top: .3rem solid var(--blue);
+  border-radius: .65rem;
+  scroll-margin-top: 1rem;
+}
+.project-panel + .project-panel { margin-top: 2rem; border-top-color: #216269; }
+.project-panels:has(:target) > .project-panel:not(:target):not(:has(:target)) { display: none; }
+.project-panel:target, .project-panel:has(:target) { margin-top: 0; }
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  padding: clamp(1.1rem, 2.5vw, 2rem);
+  border-bottom: 1px solid var(--line);
+  background: #f6f9fc;
+}
+.panel-heading a { font-weight: 600; }
+.case-body { padding: clamp(1.1rem, 3vw, 2.5rem); }
 .case-contents { display: block; }
 .case-contents h3 { margin-bottom: .8rem; }
 .case-contents a { border-radius: 0; }
@@ -88,7 +164,5 @@
 }
 
 @media (max-width: 48rem) {
-  .case-hero-inner { grid-template-columns: minmax(0, 1fr); }
-  .projects-heading nav a { padding-inline: 0; }
-  .projects-heading nav { gap: .9rem; }
+  .feature-slide { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.5rem; }
 }
