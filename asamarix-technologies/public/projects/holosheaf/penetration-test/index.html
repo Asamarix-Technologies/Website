@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Publication status and reporting scope for the HoloSheaf penetration-test report from Asamarix Technologies.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>HoloSheaf penetration-test report | Asamarix Technologies</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Asamarix Technologies home">
+        <span class="wordmark-crop">
+          <img src="/assets/Asamarix_Logo.png" width="576" height="384" alt="Asamarix Technologies">
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/about/">About</a>
+        <a href="/projects/" aria-current="location">Projects</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">Report pending publication</p>
+        <h1>HoloSheaf penetration-test report</h1>
+        <p class="lede">This is the future home of the public report. The engagement dates, tested environment, findings, and retest outcomes are pending release.</p>
+      </div>
+    </header>
+    <section class="wrap section split" aria-labelledby="scope">
+      <h2 id="scope">How to read the assessment</h2>
+      <div class="prose">
+        <h3>Risk to collectors</h3>
+        <p>A signed-in collector should have access only to their own private records. If that boundary failed, a second collector could learn what someone owns or distort their earnings by recording a sale against the wrong lot.</p>
+        <h3>Framework references</h3>
+        <ul class="deliverables">
+          <li>PTES guides how the report will connect the agreed scope and technical evidence to business impact and remediation priorities. <a href="https://pentest-standard.readthedocs.io/en/master/reporting.html">PTES reporting guidance</a></li>
+          <li>OWASP provides a test objective for checking whether access to a specific record respects ownership. <a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References">OWASP WSTG-ATHZ-04</a></li>
+          <li>MITRE describes the threat of someone using legitimate credentials and the weakness that can expose another user’s record. These references identify the risk being assessed. <a href="https://attack.mitre.org/techniques/T1078/">ATT&amp;CK T1078, Valid Accounts</a> · <a href="https://cwe.mitre.org/data/definitions/639.html">CWE-639, Authorization Bypass Through User-Controlled Key</a></li>
+        </ul>
+        <h3>Evidence available now</h3>
+        <p>In the local regression check, two synthetic collectors held the same printing. Each kept a separate trade history, and the application rejected a sale against the other collector’s purchase lot. These results cover the local application and SQLite fixtures.</p>
+        <a href="/projects/#testing">Read the HoloSheaf test results</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="/">Asamarix Technologies</a>
+      <nav aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

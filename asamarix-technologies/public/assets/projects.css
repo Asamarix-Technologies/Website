@@ -1,0 +1,94 @@
+.projects-heading,
+.case-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1.4rem;
+}
+
+.projects-heading {
+  justify-content: space-between;
+  padding-block: 1.4rem;
+}
+
+.projects-heading h1 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
+.case-hero {
+  border-block: 1px solid var(--line);
+  background: var(--pale-blue);
+}
+
+.case-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.case-hero h2 {
+  font-size: clamp(3.2rem, 7vw, 5.5rem);
+  letter-spacing: -.055em;
+}
+
+.case-actions { margin-top: 1.5rem; }
+.sale-example {
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border-radius: .65rem;
+  color: var(--white);
+  background: var(--navy);
+}
+
+.sale-example figcaption { font-size: 1.35rem; font-weight: 650; }
+.sale-example figcaption span {
+  display: block;
+  margin-top: .15rem;
+  color: #c6d9ec;
+  font-size: .9rem;
+  font-weight: 400;
+}
+
+.sale-example dl { margin: 1.35rem 0 0; }
+.sale-example dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: .3rem;
+}
+
+.sale-example dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sale-example .sale-result {
+  margin-top: .7rem;
+  padding: .9rem 0 0;
+  border-top: 1px solid #647c94;
+  font-weight: 650;
+}
+
+.sale-result dd { color: #aee9d7; font-size: 1.65rem; }
+.case-body { border-bottom: 1px solid var(--line); }
+.case-contents { display: block; }
+.case-contents h3 { margin-bottom: .8rem; }
+.case-contents a { border-radius: 0; }
+.case-sections { min-width: 0; }
+.case-sections section + section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.case-sections h3 { font-size: clamp(1.35rem, 2.3vw, 1.85rem); scroll-margin-top: 1.25rem; }
+.pipeline { padding-inline-start: 1.45rem; color: var(--slate); }
+.pipeline li + li { margin-top: .75rem; }
+.pipeline li::marker, .pipeline strong { color: var(--navy); }
+.case-contact {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-inline-start: .2rem solid var(--blue);
+  background: var(--pale-blue);
+}
+
+@media (max-width: 48rem) {
+  .case-hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .projects-heading nav a { padding-inline: 0; }
+  .projects-heading nav { gap: .9rem; }
+}
