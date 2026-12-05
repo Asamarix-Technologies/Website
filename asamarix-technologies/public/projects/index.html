@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected project work from Asamarix Technologies, starting with the company website.">
+  <meta name="description" content="Explore how Asamarix built HoloSheaf for Pokémon card collectors and developed the company website with a dedicated inquiry endpoint.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
   <title>Projects | Asamarix Technologies</title>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/projects.css">
+  <script type="module" src="/assets/projects.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,34 +30,139 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <header class="page-intro">
-      <div class="wrap">
-        <h1>Projects</h1>
-        <p class="lede">A closer look at how Asamarix approaches implementation and the trade-offs behind its technical decisions.</p>
-      </div>
+    <header class="wrap projects-heading">
+      <h1>Projects</h1>
+      <nav aria-label="Project index">
+        <a href="#holosheaf">HoloSheaf</a>
+        <a href="#website">Company Website</a>
+      </nav>
     </header>
-    <section class="wrap section split" aria-labelledby="website">
-      <div>
-        <p class="eyebrow">Company website</p>
-        <h2 id="website">A Lightweight Public Site with a Dedicated Inquiry Endpoint</h2>
-      </div>
-      <div class="prose">
-        <p>Asamarix needed a site that could grow with the business and keep everyday content changes simple. Service, project, and company pages use static HTML and a shared stylesheet. The contact page uses a single Cloudflare Pages Function for submissions.</p>
-        <h3>Deployment and Security</h3>
-        <p>GitHub tracks source changes and Cloudflare Pages provides previews before production rollout. The inquiry endpoint checks request origins, validates fields, verifies Turnstile server-side, and sends plain-text email to a fixed inbox. Security headers restrict the resources the public pages can load.</p>
-        <h3>Maintenance</h3>
-        <p>Content can be updated without a frontend build system. The contact endpoint has its own deployment configuration, so updating a service description doesn’t require changes to the email flow.</p>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="sample-report">
-      <div class="wrap section split">
-        <h2 id="sample-report">Asamarix.com Pentest Report</h2>
-        <div class="prose">
-          <p>This hypothetical web application assessment shows how a report documents scope, explains business impact, and assigns remediation and retest ownership. The PDF opens in a new tab.</p>
-          <a href="/deliverables/asamarix-com-pentest-report.pdf" target="_blank" rel="noopener">Asamarix.com Pentest Report (PDF)</a>
+    <section id="featured-projects" class="case-hero" aria-label="Featured projects" aria-roledescription="carousel" tabindex="-1">
+      <div class="wrap feature-stage">
+        <div class="project-slides" id="project-slides" tabindex="0" role="group" aria-label="Project slides">
+          <div class="feature-slide" role="group" aria-roledescription="slide" aria-labelledby="feature-holosheaf">
+            <div class="feature-copy">
+              <p class="eyebrow">Collector software · Public alpha</p>
+              <h2 id="feature-holosheaf"><a href="#holosheaf">HoloSheaf</a></h2>
+              <p class="lede">Compare English and Japanese Pokémon cards side by side. Collectors can identify the exact printing, track the copies they own, and see what each sale earned after fees.</p>
+              <div class="case-actions">
+                <a class="button" href="#holosheaf" aria-label="Read the HoloSheaf case study">Read case study</a>
+                <a href="https://alpha.holosheaf.com/discover">Explore the alpha</a>
+              </div>
+            </div>
+            <figure class="project-preview">
+              <figcaption>alpha.holosheaf.com</figcaption>
+              <img src="/assets/holosheaf-card-comparison.webp" width="952" height="725" alt="HoloSheaf comparing English and Japanese Charizard ex printings, with collector numbers and market prices.">
+            </figure>
+          </div>
+          <div class="feature-slide" role="group" aria-roledescription="slide" aria-labelledby="feature-website">
+            <div class="feature-copy">
+              <p class="eyebrow">Web engineering · Cloudflare Pages</p>
+              <h2 id="feature-website"><a href="#website">Company Website</a></h2>
+              <p class="lede">Asamarix publishes its consulting work as static pages. A dedicated contact function verifies each inquiry before delivering it to the team’s inbox.</p>
+              <div class="case-actions">
+                <a class="button" href="#website" aria-label="Read the Company Website case study">Read case study</a>
+                <a href="/">Visit the homepage</a>
+              </div>
+            </div>
+            <figure class="project-preview">
+              <figcaption>asamarix.com</figcaption>
+              <img src="/assets/asamarix-homepage.webp" width="1080" height="700" alt="Asamarix homepage with the consulting services introduction and Discuss an Engagement button.">
+            </figure>
+          </div>
+        </div>
+        <div class="feature-controls" hidden>
+          <button type="button" id="previous-slide" aria-controls="project-slides" aria-label="Previous project"><span aria-hidden="true"></span></button>
+          <button type="button" id="next-slide" aria-controls="project-slides" aria-label="Next project"><span aria-hidden="true"></span></button>
+          <span id="slide-position" aria-live="off"></span>
         </div>
       </div>
     </section>
+    <div class="wrap project-panels">
+      <article id="holosheaf" class="project-panel" aria-labelledby="holosheaf-title" tabindex="-1">
+        <header class="panel-heading">
+          <h2 id="holosheaf-title">HoloSheaf</h2>
+          <a href="#featured-projects">Back to featured projects ↑</a>
+        </header>
+        <div class="split case-body">
+          <nav class="case-contents" aria-label="HoloSheaf case study">
+            <h3>In this case study</h3>
+            <ul class="service-links">
+              <li><a href="#product">Product and architecture</a></li>
+              <li><a href="#secure-development">Secure development lifecycle</a></li>
+              <li><a href="#delivery">CI/CD pipeline</a></li>
+              <li><a href="#testing">Testing and results</a></li>
+              <li><a href="#penetration-test">Penetration test</a></li>
+            </ul>
+          </nav>
+          <div class="case-sections">
+            <section class="prose" aria-labelledby="product">
+              <h3 id="product">Product and architecture</h3>
+              <p>Asamarix built a public catalog and a private collection workspace. Visitors can compare English and Japanese printings side by side and inspect dated marketplace prices. Signed-in collectors can record purchases, organize binders, track graded cards and sealed products, and sell copies from a specific purchase lot.</p>
+              <p>The November 2026 catalog snapshot contains 137,732 localized card entries. Each printing keeps its language and collector number as it moves from the catalog into a collection. Marketplace quotes keep their source, date, currency, and finish. The portfolio shows how many copies have a current price, so a collector can judge how much of a collection an estimate covers.</p>
+              <p>A Cloudflare Worker serves the web client and a versioned JSON API. Cloudflare D1 stores ownership and trade history. Keeping the accounting rules in the API gives Asamarix one place to enforce them across the catalog, binders, and portfolio views.</p>
+              <a href="https://alpha.holosheaf.com/discover">Explore the HoloSheaf alpha</a>
+            </section>
+            <section class="prose" aria-labelledby="secure-development">
+              <h3 id="secure-development">Secure development lifecycle</h3>
+              <p>We started with two requirements a collector can verify. Only the owner can change a purchase lot, and two sales cannot consume the same final copy. The design records where public catalog data, private transactions, and operator imports cross trust boundaries.</p>
+              <p>The API takes the owner from the authenticated session and binds values in database queries. The database checks ownership and available stock as it records a sale. A retry uses the original transaction key, so a slow connection cannot turn one purchase into two.</p>
+              <p>Collectors can enroll an authenticator. Password recovery revokes earlier sessions while preserving the ledger. For operators, the recovery guide covers database backups, restoring to a separate environment, and reconciling a known purchase and sale before reopening writes.</p>
+            </section>
+            <section class="prose" aria-labelledby="delivery">
+              <h3 id="delivery">CI/CD pipeline</h3>
+              <ol class="pipeline">
+                <li><strong>Verify each change.</strong> On pushes and pull requests, GitHub Actions installs locked dependencies with install scripts disabled. The job uses read-only repository permissions, actions pinned to commits, and no deployment credentials.</li>
+                <li><strong>Exercise the release.</strong> The workflow runs the Node.js suite, applies migrations and imports the catalog into local D1, checks client syntax, and bundles the Worker in a dry run. A high or critical dependency advisory fails the audit step.</li>
+                <li><strong>Deploy the alpha.</strong> A passing push to the development branch unlocks the deployment job. It checks the alpha hostname, Worker, and database, then applies remote migrations before deploying the Worker. Deployments run one at a time.</li>
+              </ol>
+            </section>
+            <section class="prose" aria-labelledby="testing">
+              <h3 id="testing">Testing and results</h3>
+              <p>In a local browser check, a $3.25 card sold for $5.25 with a $0.50 fee. The ledger recorded a $1.50 gain. Automated tests extend that example to partial sales, stale quotes, and collections where only some copies have prices. When a difference between Node.js and the Worker runtime interrupted price refreshes, we added a check in the Worker runtime itself. It verifies that a normal provider response reaches the catalog and that the app rejects an unexpected redirect.</p>
+              <p>On <time datetime="2026-12-05">December 5, 2026</time>, we ran four focused regression tests against local SQLite with synthetic accounts. All four passed.</p>
+              <ul class="deliverables">
+                <li>Two collectors saw separate holdings and trade histories. One could not sell from the other’s lot.</li>
+                <li>A retried purchase counted once. Of two competing sales for the last copy, only one succeeded.</li>
+                <li>Password recovery invalidated old sessions and kept the collector’s recorded holdings.</li>
+                <li>Enrolling an authenticator invalidated the old session, and a used sign-in code could not be reused.</li>
+              </ul>
+            </section>
+            <section class="prose" aria-labelledby="penetration-test">
+              <h3 id="penetration-test">Penetration test</h3>
+              <p>The HoloSheaf penetration-test report is pending publication. A risk for collectors is that someone with one account could see another collector’s holdings or change a sale. The local regression results above show how the application enforced that boundary with two test accounts.</p>
+              <p>The report page maps this question to OWASP authorization testing and MITRE’s account-abuse model. It uses PTES to organize the engagement scope, business impact, and remediation evidence for publication.</p>
+              <a href="/projects/holosheaf/penetration-test/">HoloSheaf penetration-test report (publication pending)</a>
+            </section>
+            <aside class="case-contact prose" aria-label="Related consulting work">
+              <p>For a client moving sensitive records between systems, a duplicate write or a missing ownership check can change a real balance. HoloSheaf shows how Asamarix turns those business rules into database constraints, acceptance tests, and release checks.</p>
+              <a href="/contact/">Discuss a similar project</a>
+            </aside>
+          </div>
+        </div>
+      </article>
+      <article id="website" class="project-panel" aria-labelledby="website-title" tabindex="-1">
+        <header class="panel-heading">
+          <h2 id="website-title">Company Website</h2>
+          <a href="#featured-projects">Back to featured projects ↑</a>
+        </header>
+        <div class="split case-body">
+          <h3>A Lightweight Public Site with a Dedicated Inquiry Endpoint</h3>
+          <div class="prose">
+            <p>Asamarix needed a site that could grow with the business and keep everyday content changes simple. Service, project, and company pages use static HTML and a shared stylesheet. The contact page uses a single Cloudflare Pages Function for submissions.</p>
+            <h3>Deployment and Security</h3>
+            <p>GitHub tracks source changes and Cloudflare Pages provides previews before production rollout. The inquiry endpoint checks request origins, validates fields, verifies Turnstile server-side, and sends plain-text email to a fixed inbox. Security headers restrict the resources the public pages can load.</p>
+            <h3>Maintenance</h3>
+            <p>Content can be updated without a frontend build system. The contact endpoint has its own deployment configuration, so updating a service description doesn’t require changes to the email flow.</p>
+            <section class="case-contact prose" aria-labelledby="sample-report">
+              <h3 id="sample-report">Asamarix.com Pentest Report</h3>
+              <p>This hypothetical web application assessment shows how a report documents scope, explains business impact, and assigns remediation and retest ownership. The PDF opens in a new tab.</p>
+              <a href="/deliverables/asamarix-com-pentest-report.pdf" target="_blank" rel="noopener">Asamarix.com Pentest Report (PDF)</a>
+            </section>
+          </div>
+        </div>
+      </article>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
