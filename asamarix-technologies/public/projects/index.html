@@ -130,9 +130,9 @@
             </section>
             <section class="prose" aria-labelledby="penetration-test">
               <h3 id="penetration-test">Penetration test</h3>
-              <p>The HoloSheaf penetration-test report is pending publication. A risk for collectors is that someone with one account could see another collector’s holdings or change a sale. The local regression results above show how the application enforced that boundary with two test accounts.</p>
-              <p>The report page maps this question to OWASP authorization testing and MITRE’s account-abuse model. It uses PTES to organize the engagement scope, business impact, and remediation evidence for publication.</p>
-              <a href="/projects/holosheaf/penetration-test/">HoloSheaf penetration-test report (publication pending)</a>
+              <p>Could one collector sell a card from another collector’s lot? In a local test with two synthetic accounts, HoloSheaf rejected the sale. The draft report records that result alongside checks for competing sales, password recovery, and authenticator reuse. All four checks passed again on December 6, 2026.</p>
+              <p>The draft follows the PTES reporting structure and maps the ownership check to OWASP and MITRE references. Its evidence covers the local application and SQLite fixtures. The hosted alpha remains outside the scope of this draft.</p>
+              <a href="/deliverables/holosheaf-web-application-pentest-draft.pdf">Read the draft HoloSheaf penetration-test report (PDF)</a>
             </section>
             <aside class="case-contact prose" aria-label="Related consulting work">
               <p>For a client moving sensitive records between systems, a duplicate write or a missing ownership check can change a real balance. HoloSheaf shows how Asamarix turns those business rules into database constraints, acceptance tests, and release checks.</p>
