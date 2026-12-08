@@ -9,6 +9,7 @@
   <title>Services | Asamarix Technologies</title>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/services.css">
+  <script type="module" src="/assets/service-samples.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,16 +40,75 @@
             <a href="/contact/">Discuss your project</a>
           </div>
         </div>
-        <a class="guide-preview" href="/deliverables/identity-assurance.pdf">
-          <span class="guide-pages" aria-hidden="true">
-            <img class="guide-runbook" src="/assets/identity-runbook-preview.webp" width="820" height="650" alt="">
-            <img class="guide-baseline" src="/assets/identity-baseline-preview.webp" width="820" height="650" alt="">
-          </span>
-          <span class="guide-caption">
-            <span><span class="guide-format">Sample field guide · PDF</span><strong>Identity Assurance Playbook</strong></span>
-            <span class="guide-arrow" aria-hidden="true">→</span>
-          </span>
-        </a>
+        <section class="sample-carousel" aria-label="Samples of work" aria-roledescription="carousel">
+          <div class="sample-track" id="sample-track" tabindex="0" role="group" aria-label="Work samples">
+            <a class="guide-preview" href="/deliverables/identity-assurance.pdf">
+              <span class="guide-pages" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/identity-runbook-preview.webp" width="820" height="650" alt="">
+                <img class="guide-sheet-front" src="/assets/identity-baseline-preview.webp" width="820" height="650" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Sample field guide · PDF</span><strong>Identity Assurance Playbook</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/projects/#product">
+              <span class="guide-pages" aria-hidden="true">
+                <img class="guide-photo" src="/assets/holosheaf-collection-recap.webp" width="1200" height="900" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Secure application · Case study</span><strong>HoloSheaf</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/asamarix-com-pentest-report.pdf">
+              <span class="guide-pages guide-pages-assessment" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/assessment-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/assessment-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Sample assessment · PDF</span><strong>Asamarix.com Pentest Report</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/facilities-bridge.pdf">
+              <span class="guide-pages guide-pages-facilities" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/facilities-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/facilities-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Integration and automation · PDF</span><strong>Facilities Work Order Bridge</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/research-platform.pdf">
+              <span class="guide-pages guide-pages-research" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/research-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/research-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Systems administration · PDF</span><strong>Research Platform Change Record</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/support-launch.pdf">
+              <span class="guide-pages guide-pages-launch" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/launch-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/launch-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">IT project management · PDF</span><strong>Member Support Launch Plan</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
+          <div class="sample-controls" hidden>
+            <button type="button" id="previous-sample" aria-label="Previous sample" aria-controls="sample-track">←</button>
+            <button type="button" id="next-sample" aria-label="Next sample" aria-controls="sample-track">→</button>
+            <span id="sample-position" aria-live="off" aria-atomic="true"></span>
+            <button type="button" id="sample-rotation" aria-controls="sample-track">Pause rotation</button>
+          </div>
+        </section>
       </div>
     </header>
     <div class="wrap section service-layout">
