@@ -68,11 +68,13 @@
 .feature-stage :focus-visible { outline-color: #9be4e0; }
 
 .project-preview {
+  display: block;
   min-width: 0;
   overflow: hidden;
   border: 1px solid #b4c4c9;
   border-radius: .6rem;
   background: #fbfcfc;
+  text-decoration: none;
 }
 .project-preview figcaption {
   display: flex;
@@ -137,16 +139,29 @@
 }
 #previous-slide span { transform: rotate(180deg); }
 #slide-position { margin-left: .4rem; color: #c8d9e5; font-size: .9rem; font-variant-numeric: tabular-nums; }
-.project-panels { padding-block: clamp(2rem, 5vw, 4rem); }
+.project-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4rem);
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+}
+.project-intro h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.project-intro .prose { max-width: 68ch; }
 .project-panel {
+  margin-bottom: clamp(2rem, 5vw, 4rem);
   border: 1px solid var(--line);
   border-top: .3rem solid var(--blue);
   border-radius: .65rem;
   scroll-margin-top: 1rem;
 }
-.project-panel + .project-panel { margin-top: 2rem; border-top-color: #216269; }
-.project-panels:has(:target) > .project-panel:not(:target):not(:has(:target)) { display: none; }
-.project-panel:target, .project-panel:has(:target) { margin-top: 0; }
+#website { border-top-color: #216269; }
+/* Fragment links select the project and topic even when JavaScript is disabled. */
+@supports selector(:has(:target)) {
+  .project-panel:not(:target):not(:has(:target)),
+  .case-sections:has(:target) > section:not(:has(:target)),
+  .case-sections:not(:has(:target)) > section:not(:first-child) { display: none; }
+}
 .panel-heading {
   display: flex;
   align-items: center;
@@ -158,30 +173,42 @@
   background: #f6f9fc;
 }
 .panel-heading a { font-weight: 600; }
-.case-body { padding: clamp(1.1rem, 3vw, 2.5rem); }
-.case-contents { display: block; }
-.case-contents h3 { margin-bottom: .8rem; }
-.case-contents a { border-radius: 0; }
-.case-sections { min-width: 0; }
-.case-sections section + section {
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
+.case-body {
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.4fr);
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+  padding: clamp(1.1rem, 3vw, 2.5rem);
 }
-
-.case-sections h3 { font-size: clamp(1.35rem, 2.3vw, 1.85rem); scroll-margin-top: 1.25rem; }
+.case-contents { display: block; }
+.case-contents h3 { margin-bottom: .85rem; }
+.case-contents .service-links li { border: 0; }
+.case-contents a {
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid var(--line);
+  border-radius: 0 .3rem .3rem 0;
+  line-height: 1.35;
+}
+.case-contents a[aria-current] {
+  border-color: var(--blue);
+  background: var(--pale-blue);
+  color: var(--blue-dark);
+}
+.case-sections { min-width: 0; }
+.case-sections h3 {
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  scroll-margin-top: 8rem;
+}
+.case-sections h4 { margin: 1.4rem 0 0; font-size: 1.05rem; line-height: 1.35; }
+.case-sections .deliverables li + li { margin-top: .65rem; }
 .pipeline { padding-inline-start: 1.45rem; color: var(--slate); }
 .pipeline li + li { margin-top: .75rem; }
 .pipeline li::marker, .pipeline strong { color: var(--navy); }
-.case-contact {
-  margin-top: 2rem;
-  padding: 1.25rem 1.5rem;
-  border-inline-start: .2rem solid var(--blue);
-  background: var(--pale-blue);
-}
 
 @media (max-width: 48rem) {
   .feature-slide { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.25rem; }
   .feature-copy { padding-bottom: 0; }
   .feature-controls:not([hidden]) { position: static; margin: 1rem .35rem 0; }
+  .project-intro, .case-body { grid-template-columns: minmax(0, 1fr); }
+  .case-contents .service-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  .case-contents a { height: 100%; padding: .6rem; }
+  .case-sections h3 { scroll-margin-top: 1rem; }
 }

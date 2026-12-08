@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore penetration testing, defensive cybersecurity, systems administration, IT project management, and integrations.">
+  <meta name="description" content="Secure systems engineering and software development for SaaS and custom applications, alongside penetration testing, defensive security, IT operations, and integration.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
   <title>Services | Asamarix Technologies</title>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/services.css">
+  <script type="module" src="/assets/service-samples.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,33 +22,123 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="/">Home</a>
-        <a href="/services/" aria-current="page">Services</a>
         <a href="/about/">About</a>
+        <a href="/services/" aria-current="page">Services</a>
         <a href="/projects/">Projects</a>
         <a href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <header class="page-intro">
-      <div class="wrap">
-        <h1>Services</h1>
-        <p class="lede">Start with an assessment, a specific operational problem, or a project that needs technical coordination. We define the scope and expected deliverables with you before work begins.</p>
-        <p class="file-note">Open a PDF to review a worked example. Download a workflow kit for editable Excel tables, CSV import headers, and acceptance criteria.</p>
+    <header class="services-banner">
+      <div class="wrap services-banner-inner">
+        <div>
+          <h1>Services</h1>
+          <p class="lede">Bring us a new product, an application you need to modernize, a security assessment, or an operational problem. We agree on the scope, deliverables, and how your team will judge the result before work begins.</p>
+          <div class="services-actions">
+            <a class="button" href="#service-index">Explore services <span aria-hidden="true">↓</span></a>
+            <a href="/contact/">Discuss your project</a>
+          </div>
+        </div>
+        <section class="sample-carousel" aria-label="Samples of work" aria-roledescription="carousel">
+          <div class="sample-track" id="sample-track" tabindex="0" role="group" aria-label="Work samples">
+            <a class="guide-preview" href="/deliverables/identity-assurance.pdf">
+              <span class="guide-pages" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/identity-runbook-preview.webp" width="820" height="650" alt="">
+                <img class="guide-sheet-front" src="/assets/identity-baseline-preview.webp" width="820" height="650" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Sample field guide · PDF</span><strong>Identity Assurance Playbook</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/projects/#product">
+              <span class="guide-pages" aria-hidden="true">
+                <img class="guide-photo" src="/assets/holosheaf-collection-recap.webp" width="1200" height="900" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Secure application · Case study</span><strong>HoloSheaf</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/asamarix-com-pentest-report.pdf">
+              <span class="guide-pages guide-pages-assessment" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/assessment-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/assessment-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Sample assessment · PDF</span><strong>Asamarix.com Pentest Report</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/facilities-bridge.pdf">
+              <span class="guide-pages guide-pages-facilities" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/facilities-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/facilities-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Integration and automation · PDF</span><strong>Facilities Work Order Bridge</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/research-platform.pdf">
+              <span class="guide-pages guide-pages-research" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/research-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/research-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">Systems administration · PDF</span><strong>Research Platform Change Record</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a class="guide-preview" href="/deliverables/support-launch.pdf">
+              <span class="guide-pages guide-pages-launch" aria-hidden="true">
+                <img class="guide-sheet-back" src="/assets/launch-back-preview.webp" width="400" height="317" loading="lazy" alt="">
+                <img class="guide-sheet-front" src="/assets/launch-front-preview.webp" width="760" height="602" loading="lazy" alt="">
+              </span>
+              <span class="guide-caption">
+                <span><span class="guide-format">IT project management · PDF</span><strong>Member Support Launch Plan</strong></span>
+                <span class="guide-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
+          <div class="sample-controls" hidden>
+            <button type="button" id="previous-sample" aria-label="Previous sample" aria-controls="sample-track">←</button>
+            <button type="button" id="next-sample" aria-label="Next sample" aria-controls="sample-track">→</button>
+            <span id="sample-position" aria-live="off" aria-atomic="true"></span>
+            <button type="button" id="sample-rotation" aria-controls="sample-track">Pause rotation</button>
+          </div>
+        </section>
       </div>
     </header>
     <div class="wrap section service-layout">
-      <aside class="service-index" aria-label="Services on this page">
+      <aside class="service-index" id="service-index" tabindex="-1" aria-label="Services on this page">
         <h2>On This Page</h2>
         <ul class="service-links">
+          <li><a href="#secure-engineering">Secure Systems Engineering and Software Development</a></li>
           <li><a href="#penetration-testing">Penetration Testing</a></li>
           <li><a href="#defensive-security">Defensive Cybersecurity</a></li>
           <li><a href="#systems-administration">Systems Administration</a></li>
           <li><a href="#it-project-management">IT Project Management</a></li>
           <li><a href="#integration">Integration and Automation</a></li>
         </ul>
+        <p class="file-note">Open a PDF to review a worked example. Download a workflow kit for editable Excel tables, CSV import headers, and acceptance criteria.</p>
       </aside>
       <div class="service-list">
+        <section id="secure-engineering" class="prose">
+          <h2>Secure Systems Engineering and Software Development</h2>
+          <p>We design and build software-as-a-service (SaaS) products, customer portals, APIs, and internal business applications. For a new build or an existing system, we start with the people using it, the records they need, and the services they depend on. Together we decide what the first release must do and what it must protect.</p>
+          <p>For a SaaS product serving several organizations, that includes deciding who can invite users, which records an administrator can see, and how a customer recovers access. We carry those decisions into the identity model, API permissions, and database design. Automated tests verify the rules before release, including what happens when a request fails or two users update the same record.</p>
+          <h3>Typical Deliverables</h3>
+          <ul class="deliverables">
+            <li>A system design showing components, data flows, trust boundaries, and dependencies</li>
+            <li>Working application source, versioned database changes, and tests tied to agreed acceptance criteria</li>
+            <li>A delivery pipeline that checks changes before deployment, with release and recovery instructions for the team taking ownership</li>
+          </ul>
+          <h3>Project Example</h3>
+          <p>HoloSheaf shares reference data across accounts while keeping each owner’s purchases and sales private. Its case study follows that requirement through the API, database constraints, and release checks.</p>
+          <a href="/projects/#product">Explore HoloSheaf’s application architecture</a>
+        </section>
         <section id="penetration-testing" class="prose">
           <h2>Penetration Testing</h2>
           <p>Assess agreed web applications, APIs, or network assets to understand which security weaknesses could expose sensitive data or business functions. Engagements begin with written authorization, an agreed asset list, testing windows, and escalation contacts.</p>

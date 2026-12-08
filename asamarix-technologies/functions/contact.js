@@ -2,6 +2,7 @@ const inbox = "marinoozkaya@asamarix.com";
 const maxBodyBytes = 48 * 1024;
 const fieldNames = ["kind", "name", "email", "person", "service", "timeline", "message", "cf-turnstile-response"];
 const services = new Map([
+  ["secure-engineering", "Secure systems engineering and software development"],
   ["penetration-testing", "Penetration testing"],
   ["defensive-security", "Defensive cybersecurity"],
   ["systems-administration", "Systems administration"],

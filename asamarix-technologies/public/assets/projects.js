@@ -2,6 +2,7 @@ const carousel = document.querySelector('#featured-projects');
 const track = document.querySelector('#project-slides');
 const slides = Array.from(track.children);
 const projectLinks = document.querySelectorAll('.projects-heading nav a');
+const sectionLinks = document.querySelectorAll('.case-contents a');
 const controls = carousel.querySelector('.feature-controls');
 const position = document.querySelector('#slide-position');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,13 +45,19 @@ function step(direction) {
   scheduleRotation();
 }
 
+function markCurrent(links, id) {
+  for (const link of links) {
+    if (id && link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
 function syncProject() {
   const target = document.getElementById(location.hash.slice(1));
   const panel = target?.closest('.project-panel');
-  for (const link of projectLinks) {
-    if (panel && link.hash === '#' + panel.id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
+  const section = target?.closest('.case-sections > section') ?? panel?.querySelector('.case-sections > section');
+  markCurrent(projectLinks, panel?.id);
+  markCurrent(sectionLinks, section?.getAttribute('aria-labelledby'));
   if (panel) {
     const index = slides.findIndex(slide => slide.querySelector('.button').hash === '#' + panel.id);
     if (index >= 0) showSlide(index, false);
