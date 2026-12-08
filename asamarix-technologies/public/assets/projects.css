@@ -175,6 +175,18 @@
   border-bottom: 1px solid var(--line);
   background: #f6f9fc;
 }
+.panel-heading h2 {
+  display: flex;
+  align-items: center;
+  column-gap: .4em;
+}
+.case-mark { flex: none; width: 1.15em; height: 1.15em; }
+/* Show the monogram above the wordmark in the original Asamarix logo. */
+.asamarix-monogram {
+  width: 2.3em;
+  background: url("/assets/Asamarix_Logo.png") center 18% / 180% auto no-repeat;
+  mix-blend-mode: multiply;
+}
 .panel-heading a { font-weight: 600; }
 .case-body {
   grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.4fr);
