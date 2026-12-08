@@ -163,3 +163,8 @@ button.button { border: 0; cursor: pointer; font: inherit; font-weight: 650; }
   .header-inner { padding-bottom: .6rem; }
   .wordmark-crop { width: 8.5rem; }
 }
+
+@media (max-width: 32rem) {
+  .site-header nav { flex-basis: 100%; justify-content: space-between; column-gap: 0; }
+  .site-header nav a { padding: .55rem .12rem; }
+}

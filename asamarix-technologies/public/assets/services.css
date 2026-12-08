@@ -1,0 +1,84 @@
+.services-banner {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg, #f8fbfd, #e7f1f6);
+}
+
+.services-banner-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
+}
+
+.services-banner .lede { max-width: 46ch; }
+.services-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.4rem;
+  margin-top: 1.5rem;
+  font-weight: 650;
+}
+.services-actions .button span { margin-inline-start: .35rem; }
+
+.guide-preview {
+  display: block;
+  overflow: hidden;
+  border-radius: .65rem;
+  background: #142f44;
+  color: var(--white);
+  text-decoration: none;
+  box-shadow: 0 .6rem 1.75rem #10274319;
+}
+.guide-preview:hover { color: var(--white); }
+.guide-preview:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .17em; }
+.guide-pages {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2.5;
+  background: linear-gradient(125deg, #2b5661, #527f83 58%, #84a9a5);
+}
+.guide-pages img {
+  position: absolute;
+  display: block;
+  height: auto;
+  box-shadow: 0 .5rem 1.5rem #0c263c52;
+  transform-origin: top center;
+}
+.guide-runbook {
+  top: 16%;
+  right: 3%;
+  width: 57%;
+  transform: rotate(9deg);
+}
+.guide-baseline {
+  top: 12%;
+  left: 4%;
+  width: 70%;
+  transform: rotate(-6deg);
+}
+.guide-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem);
+}
+.guide-format {
+  display: block;
+  margin-bottom: .18rem;
+  color: #c2dedc;
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .055em;
+}
+.guide-caption strong { display: block; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.24; }
+.guide-arrow { font-size: 1.6rem; line-height: 1; }
+#service-index { scroll-margin-top: 1.25rem; }
+
+@media (max-width: 48rem) {
+  .services-banner-inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .guide-preview { width: min(100%, 35rem); }
+}

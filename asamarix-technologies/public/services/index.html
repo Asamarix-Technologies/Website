@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="light">
   <title>Services | Asamarix Technologies</title>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/services.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,23 +21,38 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="/">Home</a>
-        <a href="/services/" aria-current="page">Services</a>
         <a href="/about/">About</a>
+        <a href="/services/" aria-current="page">Services</a>
         <a href="/projects/">Projects</a>
         <a href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <header class="page-intro">
-      <div class="wrap">
-        <h1>Services</h1>
-        <p class="lede">Bring us a new product, an application you need to modernize, a security assessment, or an operational problem. We agree on the scope, deliverables, and how your team will judge the result before work begins.</p>
-        <p class="file-note">Open a PDF to review a worked example. Download a workflow kit for editable Excel tables, CSV import headers, and acceptance criteria.</p>
+    <header class="services-banner">
+      <div class="wrap services-banner-inner">
+        <div>
+          <h1>Services</h1>
+          <p class="lede">Bring us a new product, an application you need to modernize, a security assessment, or an operational problem. We agree on the scope, deliverables, and how your team will judge the result before work begins.</p>
+          <div class="services-actions">
+            <a class="button" href="#service-index">Explore services <span aria-hidden="true">↓</span></a>
+            <a href="/contact/">Discuss your project</a>
+          </div>
+        </div>
+        <a class="guide-preview" href="/deliverables/identity-assurance.pdf">
+          <span class="guide-pages" aria-hidden="true">
+            <img class="guide-runbook" src="/assets/identity-runbook-preview.webp" width="820" height="650" alt="">
+            <img class="guide-baseline" src="/assets/identity-baseline-preview.webp" width="820" height="650" alt="">
+          </span>
+          <span class="guide-caption">
+            <span><span class="guide-format">Sample field guide · PDF</span><strong>Identity Assurance Playbook</strong></span>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
       </div>
     </header>
     <div class="wrap section service-layout">
-      <aside class="service-index" aria-label="Services on this page">
+      <aside class="service-index" id="service-index" tabindex="-1" aria-label="Services on this page">
         <h2>On This Page</h2>
         <ul class="service-links">
           <li><a href="#secure-engineering">Secure Systems Engineering and Software Development</a></li>
@@ -46,6 +62,7 @@
           <li><a href="#it-project-management">IT Project Management</a></li>
           <li><a href="#integration">Integration and Automation</a></li>
         </ul>
+        <p class="file-note">Open a PDF to review a worked example. Download a workflow kit for editable Excel tables, CSV import headers, and acceptance criteria.</p>
       </aside>
       <div class="service-list">
         <section id="secure-engineering" class="prose">
