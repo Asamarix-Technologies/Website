@@ -8,6 +8,7 @@ const position = document.querySelector('#slide-position');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let inView = false;
 let pointerDown = false;
+let openedSlide;
 let timer;
 
 function currentSlide() {
@@ -15,7 +16,12 @@ function currentSlide() {
 }
 
 function updatePosition() {
+  if (!track.clientWidth) return;
   const current = currentSlide();
+  const selected = slides[current];
+  const moveFocus = slides.includes(document.activeElement) && document.activeElement !== selected;
+  selected.inert = false;
+  if (moveFocus) selected.focus({ preventScroll: true });
   position.textContent = `${current + 1} of ${slides.length}`;
   slides.forEach((slide, index) => { slide.inert = index !== current; });
 }
@@ -32,7 +38,7 @@ function scheduleRotation() {
   clearTimeout(timer);
   const keyboardFocus = carousel.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
   position.setAttribute('aria-live', keyboardFocus ? 'polite' : 'off');
-  if (inView && !pointerDown && !keyboardFocus && !document.hidden && !reducedMotion.matches) {
+  if (inView && track.clientWidth && !pointerDown && !keyboardFocus && !document.hidden && !reducedMotion.matches) {
     timer = setTimeout(() => {
       showSlide(currentSlide() + 1);
       scheduleRotation();
@@ -59,10 +65,13 @@ function syncProject() {
   markCurrent(projectLinks, panel?.id);
   markCurrent(sectionLinks, section?.getAttribute('aria-labelledby'));
   if (panel) {
-    const index = slides.findIndex(slide => slide.querySelector('.button').hash === '#' + panel.id);
-    if (index >= 0) showSlide(index, false);
-    scheduleRotation();
+    openedSlide = slides.findIndex(slide => slide.hash === '#' + panel.id);
+  } else if (openedSlide >= 0) {
+    showSlide(openedSlide, false);
+    openedSlide = undefined;
   }
+  updatePosition();
+  scheduleRotation();
 }
 
 document.querySelector('#previous-slide').addEventListener('click', () => step(-1));
@@ -73,10 +82,7 @@ track.addEventListener('keydown', event => {
     step(event.key === 'ArrowLeft' ? -1 : 1);
   }
 });
-track.addEventListener('scroll', () => {
-  if (!slides[currentSlide()].inert) return;
-  updatePosition();
-}, { passive: true });
+track.addEventListener('scroll', updatePosition, { passive: true });
 track.addEventListener('scrollend', scheduleRotation);
 carousel.addEventListener('pointerdown', () => {
   pointerDown = true;
@@ -98,8 +104,8 @@ new IntersectionObserver(([entry]) => {
 }).observe(carousel);
 reducedMotion.addEventListener('change', scheduleRotation);
 document.addEventListener('visibilitychange', scheduleRotation);
+window.addEventListener('popstate', syncProject);
 window.addEventListener('hashchange', syncProject);
 
 controls.hidden = false;
 syncProject();
-updatePosition();
