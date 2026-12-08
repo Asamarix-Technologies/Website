@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See how Asamarix built and tested HoloSheaf’s multi-user transaction ledger, protected private records, and automated releases to its web application alpha.">
+  <meta name="description" content="Explore how Asamarix builds and tests secure web applications, from HoloSheaf’s private transaction ledger to the inquiry service behind our company website.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
   <title>Projects | Asamarix Technologies</title>
@@ -50,10 +50,9 @@
                 <a href="https://alpha.holosheaf.com/discover">Explore the alpha</a>
               </div>
             </div>
-            <figure class="project-preview">
-              <figcaption>HoloSheaf account security · Sample account</figcaption>
-              <img src="/assets/holosheaf-account-security.webp" width="972" height="816" alt="HoloSheaf settings for two-step verification and signing out of the current session or all devices.">
-            </figure>
+            <a class="project-preview" href="#holosheaf" aria-label="Open the HoloSheaf case study">
+              <img src="/assets/holosheaf-collection-recap.webp" width="1200" height="900" alt="Laptop displaying HoloSheaf’s Collection Recap with sample purchases, sales, trades, and a collection value chart.">
+            </a>
           </div>
           <div class="feature-slide" role="group" aria-roledescription="slide" aria-labelledby="feature-website">
             <div class="feature-copy">
@@ -65,10 +64,12 @@
                 <a href="/">Visit the homepage</a>
               </div>
             </div>
-            <figure class="project-preview">
-              <figcaption>asamarix.com</figcaption>
-              <img src="/assets/asamarix-homepage.webp" width="1080" height="700" alt="Asamarix homepage with the consulting services introduction and Discuss an Engagement button.">
-            </figure>
+            <a class="project-preview" href="#website" aria-label="Open the Company Website case study">
+              <figure>
+                <figcaption>asamarix.com</figcaption>
+                <img src="/assets/asamarix-homepage.webp" width="1080" height="700" alt="Asamarix homepage with the consulting services introduction and Discuss an Engagement button.">
+              </figure>
+            </a>
           </div>
         </div>
         <div class="feature-controls" hidden>
@@ -76,6 +77,13 @@
           <button type="button" id="next-slide" aria-controls="project-slides" aria-label="Next project"><span aria-hidden="true"></span></button>
           <span id="slide-position" aria-live="off"></span>
         </div>
+      </div>
+    </section>
+    <section class="wrap project-intro" aria-labelledby="project-focus">
+      <h2 id="project-focus">The work we take on</h2>
+      <div class="prose">
+        <p>Asamarix builds customer portals, inventory tools, and public websites that connect people to services. We start with the work someone needs to do and the information they need to do it. Those decisions shape what the application stores, who can change a record, and how the team can recover when a request fails.</p>
+        <p>In HoloSheaf, that meant keeping each customer’s transactions private even when two people buy or sell the same item. On our company site, it meant giving visitors a direct way to reach us when the web form is unavailable.</p>
       </div>
     </section>
     <div class="wrap project-panels">
@@ -99,19 +107,26 @@
           <div class="case-sections">
             <section class="prose" aria-labelledby="product">
               <h3 id="product">Application architecture</h3>
-              <p>HoloSheaf is an inventory and sales application for collectors. Anyone can browse the shared catalog. Each signed-in user has a private ledger of purchases, sales, fees, and balances. A customer portal or inventory system often needs this same boundary between shared reference data and customer records.</p>
-              <p>A Cloudflare Worker serves the web client and a versioned JSON API. The API derives the owner from the authenticated session and scopes private queries to that owner. Cloudflare D1 stores the ledger. A separate import process updates shared catalog data without giving public users permission to change it.</p>
+              <p>Two HoloSheaf users can look up the same item and see the same catalog entry. Each sees only their own purchase price, stock, fees, and sale history. That distinction also matters in client portals where organizations share a product catalog and keep separate books.</p>
+              <h4>From a browser action to a ledger entry</h4>
+              <p>A Cloudflare Worker serves the web client and a versioned JSON API. When a user records a sale, the API identifies the owner from the authenticated session. It carries that identity into the database write. The browser supplies the transaction details, while the server determines whose account can change.</p>
+              <p>Cloudflare D1 stores the purchases and sales used to calculate balances. A separate import process maintains shared catalog data. Updating a catalog entry and recording what a customer paid are independent operations, so a catalog refresh preserves the customer’s transaction history.</p>
               <a href="https://alpha.holosheaf.com/discover">Explore the HoloSheaf alpha</a>
             </section>
             <section class="prose" aria-labelledby="database-controls">
               <h3 id="database-controls">Database integrity and isolation</h3>
               <p>The application binds user-supplied values as SQL parameters. In the database, a sale references its purchase through a composite foreign key containing both the owner and the purchase ID. Two accounts can hold the same item, but a sale can only draw from a purchase belonging to its owner.</p>
               <p>The database checks remaining stock in the same write that records the sale. If two requests arrive for the final unit, only one can commit. A retried purchase carries the original transaction key, so a timeout and retry leave the customer with one purchase and the correct balance.</p>
+              <h4>What the numbers mean to an owner</h4>
+              <p>The ledger keeps the purchase cost and sale fee alongside the transaction. In a local verification, a sample purchase at $3.25 followed by a $5.25 sale with a $0.50 fee produced $1.50 in realized earnings. That known result gives a maintainer a way to check both the calculation and the underlying records.</p>
             </section>
             <section class="prose" aria-labelledby="secure-development">
               <h3 id="secure-development">Secure development lifecycle</h3>
               <p>We started the software development lifecycle (SDLC) by defining who could read or write each kind of record and what had to remain true after a failed request. We documented the boundaries between public reads, authenticated writes, and operator imports, then turned the ownership and stock rules into database constraints and regression tests.</p>
               <p>For password recovery, we defined success from the account owner’s perspective. A user who resets a password must regain their ledger while earlier sessions lose access. The operations guide covers recovery after a database fault, including restoring a backup in an isolated environment and reconciling a known purchase and sale before reopening writes.</p>
+              <h4>Designing for handover</h4>
+              <p>The recovery guide distinguishes rolling back application code from restoring database records. A database restore affects every owner, so the operator records the recovery point, identifies legitimate transactions that happened afterward, and reconciles balances. Those decisions belong in the release plan while the people who designed the ledger can explain them.</p>
+              <a href="/contact/">Discuss a secure application project</a>
             </section>
             <section class="prose" aria-labelledby="delivery">
               <h3 id="delivery">CI/CD and release controls</h3>
@@ -120,6 +135,8 @@
                 <li><strong>Exercise the release.</strong> The workflow runs the Node.js suite, applies migrations and imports the catalog into local D1, checks client syntax, and bundles the Worker in a dry run. A high or critical dependency advisory fails the audit step.</li>
                 <li><strong>Deploy the alpha.</strong> A passing push to the development branch unlocks the deployment job. It checks the alpha hostname, Worker, and database, then applies remote migrations before deploying the Worker. Deployments run one at a time.</li>
               </ol>
+              <h4>Why the release order matters</h4>
+              <p>A new Worker can depend on a column or constraint introduced by its migration. Applying the schema first makes that dependency explicit. Keeping deployment credentials in a separate job lets contributors exercise the same verification steps on a pull request without granting it access to the alpha database.</p>
             </section>
             <section class="prose" aria-labelledby="testing">
               <h3 id="testing">Verification results</h3>
@@ -130,16 +147,15 @@
                 <li><strong>Password recovery.</strong> A previous session lost access after reset. Signing in again returned the user to the same ledger.</li>
                 <li><strong>Multifactor authentication.</strong> Enrolling an authenticator invalidated the earlier session. Reusing a sign-in or recovery code failed.</li>
               </ul>
+              <p>These checks look beyond a success message. The transaction test reads the remaining quantity after both requests finish. The recovery test signs in again and checks which ledger the account can see. A release can therefore fail a test even if its API returned an apparently successful response.</p>
             </section>
             <section class="prose" aria-labelledby="penetration-test">
               <h3 id="penetration-test">Security assessment report</h3>
-              <p>The draft penetration-test report records the expected behavior, observed result, and evidence for each local check. It uses PTES reporting guidance and maps the two-account test to OWASP authorization testing and MITRE’s classification of ownership-check failures. Hosted-alpha security testing remains outside the report’s scope.</p>
+              <p>The draft report covers four checks against local application and database code using synthetic accounts. For each check, it records the security rule, what the test observed, and the evidence behind the result. Its conclusions apply to that local environment. The hosted alpha requires a separate assessment.</p>
+              <h4>How to read the evidence</h4>
+              <p>PTES reporting guidance shapes the executive summary and technical record. The OWASP authorization test asks whether one customer can act on a record belonging to another. MITRE’s weakness classification identifies the ownership check a maintainer needs to preserve. The report connects those references to the observed behavior so reviewers can judge the scope of the evidence.</p>
               <a href="/deliverables/holosheaf-web-application-pentest-draft.pdf">Read the draft HoloSheaf penetration-test report (PDF)</a>
             </section>
-            <aside class="case-contact prose" aria-label="Related consulting work">
-              <p>For a client portal, inventory platform, or internal operations tool, Asamarix can take a rule such as “only the account owner can change this record” from requirements through API design, database enforcement, automated testing, and deployment. Your team gets the evidence for that rule and a recovery procedure it can use after handover.</p>
-              <a href="/contact/">Discuss your secure application project</a>
-            </aside>
           </div>
         </div>
       </article>
@@ -149,16 +165,58 @@
           <a href="#featured-projects">Back to featured projects ↑</a>
         </header>
         <div class="split case-body">
-          <h3>A Lightweight Public Site with a Dedicated Inquiry Endpoint</h3>
-          <div class="prose">
-            <p>Asamarix needed a site that could grow with the business and keep everyday content changes simple. Service, project, and company pages use static HTML and a shared stylesheet. The contact page uses a single Cloudflare Pages Function for submissions.</p>
-            <h3>Deployment and Security</h3>
-            <p>GitHub tracks source changes and Cloudflare Pages provides previews before production rollout. The inquiry endpoint checks request origins, validates fields, verifies Turnstile server-side, and sends plain-text email to a fixed inbox. Security headers restrict the resources the public pages can load.</p>
-            <h3>Maintenance</h3>
-            <p>Content can be updated without a frontend build system. The contact endpoint has its own deployment configuration, so updating a service description doesn’t require changes to the email flow.</p>
-            <section class="case-contact prose" aria-labelledby="sample-report">
+          <nav class="case-contents" aria-label="Company Website case study">
+            <h3>In this case study</h3>
+            <ul class="service-links">
+              <li><a href="#website-architecture">Application architecture</a></li>
+              <li><a href="#inquiry-security">Securing client inquiries</a></li>
+              <li><a href="#website-release">Preview and release</a></li>
+              <li><a href="#website-testing">Testing the inquiry workflow</a></li>
+              <li><a href="#website-maintenance">Maintenance and handover</a></li>
+              <li><a href="#sample-report">Sample assessment report</a></li>
+            </ul>
+          </nav>
+          <div class="case-sections">
+            <section class="prose" aria-labelledby="website-architecture">
+              <h3 id="website-architecture">Application architecture</h3>
+              <p>A prospective client can read about a service, inspect a sample deliverable, and contact the team. Only the inquiry needs server-side processing. Cloudflare Pages serves the public pages, images, and PDFs directly. A single Pages Function handles the contact route.</p>
+              <h4>Keeping the public site available</h4>
+              <p>The contact page starts as HTML with an email link. On a configured host, the function enables the form and its verification challenge. On a preview that lacks those settings, visitors see the email option. A delivery provider can be offline while the portfolio, service descriptions, and reports remain readable.</p>
+              <a href="/services/">View the services and sample deliverables</a>
+            </section>
+            <section class="prose" aria-labelledby="inquiry-security">
+              <h3 id="inquiry-security">Securing client inquiries</h3>
+              <p>A visitor’s name, email address, and project description cross a trust boundary when they reach the contact form. The server limits the submission size and validates the origin, field names, and selected service before calling a provider. It also checks that Turnstile accepted the challenge for the expected hostname and contact action.</p>
+              <h4>Controlling where a message goes</h4>
+              <p>The function sends a plain-text message to a fixed company inbox. Visitor input stays in the message body. The confirmation page uses fixed text so a visitor’s contact details do not reappear in the response. The function confirms submission only after the mail provider reports that it queued or delivered the message.</p>
+            </section>
+            <section class="prose" aria-labelledby="website-release">
+              <h3 id="website-release">Preview and release</h3>
+              <ol class="pipeline">
+                <li><strong>Review the change on dev.</strong> Cloudflare Pages publishes the development branch to a preview address. The reviewer can follow a visitor’s path from a project to its sample PDF and check the layout at phone width.</li>
+                <li><strong>Check host-specific behavior.</strong> The contact function enables submissions only on configured origins. Reviewers can check which contact option a preview presents without sending a client inquiry.</li>
+                <li><strong>Promote and verify.</strong> The approved change goes to the production branch. For a report release, the final check starts on the public Projects page and follows the report link to confirm the intended file opens inline.</li>
+              </ol>
+            </section>
+            <section class="prose" aria-labelledby="website-testing">
+              <h3 id="website-testing">Testing the inquiry workflow</h3>
+              <p>The Node.js regression suite sends synthetic inquiries to the function and substitutes test responses for Turnstile and the mail service. This lets us check which provider calls occur and what the visitor sees without delivering mail.</p>
+              <ul class="deliverables">
+                <li><strong>Accepted inquiries.</strong> Current service options and the previous cybersecurity option reach the intended inbox. Someone submitting a form opened before a release can still complete it.</li>
+                <li><strong>Rejected input.</strong> The tests check that an unexpected origin, oversized submission, or invalid field stops processing before a provider call.</li>
+                <li><strong>Provider failures.</strong> A failed challenge stops email delivery. A mail-service error returns a follow-up address and keeps the inquiry details out of the response.</li>
+              </ul>
+            </section>
+            <section class="prose" aria-labelledby="website-maintenance">
+              <h3 id="website-maintenance">Maintenance and handover</h3>
+              <p>Common updates have a small, predictable scope. Editors can change a service description in HTML, use the shared stylesheet for a site-wide style change, and preview the result without a frontend build step. Mail delivery settings stay in the hosting environment.</p>
+              <h4>Keeping published reports usable</h4>
+              <p>The repository includes editable templates and a generator for the public sample reports. A maintainer can revise the source, regenerate the PDF, and check its tables, links, and page breaks before publishing. Redirects preserve older assessment links, and the site serves PDFs inline so a client can read the document directly in their browser.</p>
+            </section>
+            <section class="prose" aria-labelledby="sample-report">
               <h3 id="sample-report">Asamarix.com Pentest Report</h3>
-              <p>This hypothetical web application assessment shows how a report documents scope, explains business impact, and assigns remediation and retest ownership. The PDF opens in a new tab.</p>
+              <p>This worked example uses a synthetic inquiry queue. It asks what happens to legitimate inquiries when submissions use up a limited email allowance. The executive brief gives the release owner a decision to make before a campaign, while the technical record explains the assumptions behind the priority.</p>
+              <p>The report assigns remediation to web operations and defines what a retest should establish. The modeled scenario uses synthetic evidence throughout and excludes the live website, provider systems, and mail delivery.</p>
               <a href="/deliverables/asamarix-com-pentest-report.pdf" target="_blank" rel="noopener">Asamarix.com Pentest Report (PDF)</a>
             </section>
           </div>
