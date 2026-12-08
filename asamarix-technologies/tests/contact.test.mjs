@@ -51,6 +51,7 @@ function mockProviders(t, options = {}) {
 test("accepts the current dropdown choices and the previous cybersecurity choice", async (t) => {
   const fetch = mockProviders(t);
   const choices = new Map([
+    ["secure-engineering", "Secure systems engineering and software development"],
     ["penetration-testing", "Penetration testing"],
     ["defensive-security", "Defensive cybersecurity"],
     ["systems-administration", "Systems administration"],

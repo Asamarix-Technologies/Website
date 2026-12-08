@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore how Asamarix builds and tests secure web applications, from HoloSheaf’s private transaction ledger to the inquiry service behind our company website.">
+  <meta name="description" content="Explore secure software development at Asamarix, from account isolation in HoloSheaf’s multi-user application to release and recovery decisions for our company website.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
   <title>Projects | Asamarix Technologies</title>
@@ -82,11 +82,13 @@
     <section class="wrap project-intro" aria-labelledby="project-focus">
       <div class="prose">
         <h2 id="project-focus">The work we take on</h2>
-        <p class="lede">Asamarix is a founder-led cybersecurity and IT consultancy. We help teams protect the systems they depend on and keep essential work moving when those systems change.</p>
+        <p class="lede">Asamarix engineers secure software and helps teams protect the systems they depend on. Our founder-led cybersecurity and IT consultancy works across the life of a system, from the first design decisions to the day someone has to restore service.</p>
         <p>We start with the people who use and support the service. What would an outage stop? Who can approve a change? How will the team know that a fix worked? Their answers shape what we test, which problems we tackle first, and what we hand over.</p>
         <a href="/services/">Explore our services and sample deliverables</a>
       </div>
       <div class="prose">
+        <h3>Design and build secure SaaS products and applications</h3>
+        <p>We design around the work a customer needs to complete, including what happens when part of the system fails. If a HoloSheaf user records a purchase and loses the connection, retrying should leave them with one purchase and the correct balance. We gave each purchase a transaction key the database recognizes on a retry. That rule appears in the data model and in the tests that run before an alpha release.</p>
         <h3>Find security weaknesses and verify the fixes</h3>
         <p>Our penetration testing covers agreed applications, APIs, and networks. We show system owners what a weakness could expose and which business function it could disrupt. Our defensive cybersecurity work carries that finding into a practical change, such as narrowing administrative access or routing an alert to the person who can act on it. In HoloSheaf, we used two test accounts to verify that one owner could neither read another owner’s inventory nor record a sale against it.</p>
         <h3>Maintain systems people rely on every day</h3>
@@ -118,7 +120,7 @@
           <div class="case-sections">
             <section class="prose" aria-labelledby="product">
               <h3 id="product">Application architecture</h3>
-              <p>Two HoloSheaf users can look up the same item and see the same catalog entry. Each sees only their own purchase price, stock, fees, and sale history. That distinction also matters in client portals where organizations share a product catalog and keep separate books.</p>
+              <p>Two HoloSheaf users can look up the same item and see the same catalog entry. Each sees only their own purchase price, stock, fees, and sale history. This is a design problem in multi-tenant SaaS as well. Customers can share a service and its reference data while their business records stay private.</p>
               <h4>From a browser action to a ledger entry</h4>
               <p>A Cloudflare Worker serves the web client and a versioned JSON API. When a user records a sale, the API identifies the owner from the authenticated session. It carries that identity into the database write. The browser supplies the transaction details, while the server determines whose account can change.</p>
               <p>Cloudflare D1 stores the purchases and sales used to calculate balances. A separate import process maintains shared catalog data. Updating a catalog entry and recording what a customer paid are independent operations, so a catalog refresh preserves the customer’s transaction history.</p>
