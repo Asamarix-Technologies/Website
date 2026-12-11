@@ -77,7 +77,7 @@ function page(path, title, description, body, { style, script, photo = "port", s
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="identity" href="/" aria-label="Asamarix Technologies home"${home ? ' aria-current="page"' : ""}>
-        <span class="brand-symbol"><img src="/assets/Asamarix_Logo.png" alt="" width="576" height="384"></span>
+        <span class="brand-symbol"><img src="/assets/Asamarix_Logo.png" alt="" width="114" height="76"></span>
         <span>Asamarix<small>Technologies</small></span>
       </a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="primary" hidden>Menu</button>
