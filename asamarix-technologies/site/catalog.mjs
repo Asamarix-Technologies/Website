@@ -71,10 +71,8 @@ export const services = [
 export const industries = [
   {
     id: "logistics", title: "Logistics & warehousing", photo: "warehouse", alt: "Loading bays at a distribution center",
-    line: "Test who can view shipment details and change dispatch instructions across partner systems.",
+    line: "Connect warehouse and carrier systems, protect shipment data and resolve dispatch exceptions.",
     security: {
-      heading: "Penetration testing for logistics and warehousing",
-      introduction: "Dispatchers, carriers and customers can share a portal while holding very different permissions. A penetration test can show whether each party can see or change only the shipments it owns.",
       question: "Who can change a shipment after release?",
       scope: "Choose one warehouse portal or carrier API, a dispatch role and a carrier role. Agree on which shipment details each can read, who may amend a booking and when a handoff becomes final.",
       result: "Your operations lead can see which dispatch decisions are exposed. The integration owner receives the affected interface, evidence from the agreed scope and a check for the corrected permission.",
@@ -82,17 +80,15 @@ export const industries = [
       report: "api-pentest-example", reportLabel: "Sample API penetration test report"
     },
     question: "Where did the shipment stop?",
-    description: "A driver is waiting, the warehouse shows a released order and the carrier has no confirmation. We help operations and IT agree on who owns the next decision.",
+    description: "When an order leaves the warehouse, the shift team needs to know whether the carrier accepted it and who can still change it. We help operations and IT connect those systems and protect the handoff.",
     scenario: "Bring one dispatch exception to the first conversation. We’ll map where the order changed hands, which record the team trusts and what a shift supervisor needs to keep dispatch moving.",
     measures: ["Exceptions per 1,000 shipments", "Time from exception to dispatch", "Duplicate shipping charges"],
     service: "integration", related: "it-project-management", resource: "facilities-bridge"
   },
   {
     id: "saas", title: "SaaS & product teams", photo: "software", alt: "Product dashboard on a workstation",
-    line: "Check tenant separation, account recovery and API permissions before a customer rollout.",
+    line: "Design customer workflows, check account boundaries and plan the next release.",
     security: {
-      heading: "Penetration testing for SaaS and product teams",
-      introduction: "Before onboarding a customer, your team needs to know whether each organization controls its own records. Test that boundary across the web application and API your customers use.",
       question: "Can one customer access another customer’s records?",
       scope: "Pick a customer journey such as inviting an administrator, exporting records or recovering an account. Define the expected behavior for two tenants and the roles that use that journey.",
       result: "Your release owner gets a decision brief. Engineers get evidence tied to the affected role and workflow, with a criterion they can use to verify the fix.",
@@ -100,17 +96,15 @@ export const industries = [
       report: "asamarix-com-pentest-report", reportLabel: "Sample web application penetration test report"
     },
     question: "Can the next customer go live?",
-    description: "A new account can change the demands on your product, from data separation to recovery and support. We help engineering leads decide what has to be ready first.",
+    description: "Bringing a new customer onto a shared product raises questions about permissions, reliability and support. We help engineering leads design those workflows and decide what needs to be ready before rollout.",
     scenario: "Choose the journey a customer relies on most. We’ll review what changes as more organizations join, how to verify the expected behavior and how your team will support the release.",
     measures: ["Time to onboard an organization", "Support cases after release", "Outstanding release decisions"],
     service: "secure-engineering", related: "defensive-security", resource: "identity-assurance"
   },
   {
     id: "business-it", title: "Growing businesses", photo: "team", alt: "Colleagues planning a project around a table",
-    line: "Assess remote access and network permissions, then give a small IT team a manageable repair plan.",
+    line: "Set IT priorities, review remote access and plan for interruptions to everyday work.",
     security: {
-      heading: "Penetration testing for growing businesses",
-      introduction: "Staff, contractors and IT support may all connect remotely. A focused network penetration test helps you establish which business systems those accounts can reach.",
       question: "What can a remote account reach on the business network?",
       scope: "Start with one office or remote-access service, a representative user role and a business system such as payroll or shared files. Identify the access the role needs and who owns the service.",
       result: "Leadership sees which exposure could interrupt the business. The IT lead receives a prioritized list of fixes, suggested owners and a way to check each repair.",
@@ -118,7 +112,7 @@ export const industries = [
       report: "network-pentest-example", reportLabel: "Sample network penetration test report"
     },
     question: "What should IT fix first?",
-    description: "When the same people handle daily support, security and change projects, leadership needs a clear order for competing requests.",
+    description: "When one team handles daily support, security and system changes, every maintenance window counts. We help IT leads prioritize access risks and keep the services their staff use every day available.",
     scenario: "Start with one interruption that would stop staff from working. We’ll identify the systems behind that service, the person responsible for recovery and what needs to change before the next busy period.",
     measures: ["Recovery time for a critical service", "Time spent on recurring support tasks", "Unowned actions due this month"],
     service: "systems-administration", related: "defensive-security", resource: "research-platform"
