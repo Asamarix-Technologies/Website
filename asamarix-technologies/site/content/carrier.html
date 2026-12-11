@@ -1,0 +1,34 @@
+    <header class="page-intro"><div class="wrap">
+      <p class="kicker"><a href="/projects/">Projects</a> / Interactive example</p>
+      <h1>One order, one shipment</h1>
+      <p class="lede">A warehouse releases a shipment. What should the team do if the carrier’s reply arrives twice, arrives late or disagrees with the order?</p>
+    </div></header>
+    <div class="wrap section split">
+      <section class="prose"><h2>Try a dispatch scenario</h2>
+        <p>This fictional demonstration runs entirely in your browser. It uses one order for 12 cartons and a simulated carrier.</p>
+        <div id="scenarios" class="scenarios" hidden>
+          <button type="button" value="normal" aria-pressed="true">On-time confirmation</button>
+          <button type="button" value="duplicate" aria-pressed="false">Repeated confirmation</button>
+          <button type="button" value="late" aria-pressed="false">Missing reply</button>
+          <button type="button" value="mismatch" aria-pressed="false">Carton count mismatch</button>
+        </div>
+        <noscript>With a duplicate reply, the original booking remains the only shipment. A missing or mismatched confirmation holds dispatch for review.</noscript>
+      </section>
+      <section class="demo" aria-live="polite" aria-atomic="true">
+        <p class="kicker">Order WH-1042 · 12 cartons</p>
+        <h2 id="decision">Ready to dispatch</h2>
+        <dl class="figures">
+          <div><dt>Confirmations</dt><dd id="replies">1</dd></div>
+          <div><dt>Matched bookings</dt><dd id="bookings">1</dd></div>
+          <div><dt>Exceptions</dt><dd id="exceptions">0</dd></div>
+        </dl>
+        <h3>Dispatch log</h3>
+        <ol id="events"><li>Warehouse releases 12 cartons.</li><li>Carrier confirms booking C-410 for 12 cartons.</li></ol>
+        <p id="next-step">Release the shipment against booking C-410.</p>
+      </section>
+    </div>
+    <div class="band"><section class="wrap section split"><h2>Does this happen on your shipping floor?</h2>
+      <div class="prose"><p>Start with one carrier lane. We can map who owns each exception, what evidence releases a shipment and which decisions your team can automate.</p>
+        <a class="button" href="/contact/?service=integration&amp;via=carrier-demo">Discuss your workflow →</a>
+        <div><a href="/services/integration/">Review the proposed scope</a></div>
+      </div></section></div>

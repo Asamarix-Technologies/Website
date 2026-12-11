@@ -1,0 +1,5 @@
+[
+  {"id":"demo-01","stage":"won","channel":"partner","received":"2026-11-02","replied":"2026-11-03","meeting":"2026-11-05","qualified":"2026-11-05","proposed":"2026-11-08"},
+  {"id":"demo-02","stage":"inquiry","channel":"linkedin","received":"2026-11-15","nextAction":"2026-11-16"},
+  {"id":"demo-03","stage":"lost","channel":"unknown","received":"2026-11-19","replied":"2026-11-19"}
+]

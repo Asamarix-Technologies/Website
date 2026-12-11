@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a fictional shipment and see how delays, duplicate messages and inconsistent quantities affect release decisions.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>Warehouse and carrier handoff demo | Asamarix Technologies</title>
+  <link rel="canonical" href="https://asamarix.com/projects/carrier-handoff/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Asamarix Technologies">
+  <meta property="og:title" content="Warehouse and carrier handoff demo | Asamarix Technologies">
+  <meta property="og:description" content="Try a fictional shipment and see how delays, duplicate messages and inconsistent quantities affect release decisions.">
+  <meta property="og:url" content="https://asamarix.com/projects/carrier-handoff/">
+  <meta property="og:image" content="https://asamarix.com/assets/warehouse.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+
+  <link rel="stylesheet" href="/assets/consulting.css">
+
+  <script type="module" src="/assets/site.js"></script>
+  <script type="module" src="/assets/carrier.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="identity" href="/" aria-label="Asamarix Technologies home">
+        <span class="brand-symbol"><img src="/assets/Asamarix_Logo.png" alt="" width="576" height="384"></span>
+        <span>Asamarix<small>Technologies</small></span>
+      </a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="primary" hidden>Menu</button>
+      <nav id="primary" aria-label="Main navigation">
+        <a href="/services/">Services</a>
+        <a href="/industries/">Industries</a>
+        <a href="/projects/" aria-current="location">Projects</a>
+        <a href="/resources/">Resources</a>
+        <a href="/about/">About</a>
+        <a href="/trust/">Trust</a>
+        <a class="button" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-intro"><div class="wrap">
+      <p class="kicker"><a href="/projects/">Projects</a> / Interactive example</p>
+      <h1>One order, one shipment</h1>
+      <p class="lede">A warehouse releases a shipment. What should the team do if the carrier’s reply arrives twice, arrives late or disagrees with the order?</p>
+    </div></header>
+    <div class="wrap section split">
+      <section class="prose"><h2>Try a dispatch scenario</h2>
+        <p>This fictional demonstration runs entirely in your browser. It uses one order for 12 cartons and a simulated carrier.</p>
+        <div id="scenarios" class="scenarios" hidden>
+          <button type="button" value="normal" aria-pressed="true">On-time confirmation</button>
+          <button type="button" value="duplicate" aria-pressed="false">Repeated confirmation</button>
+          <button type="button" value="late" aria-pressed="false">Missing reply</button>
+          <button type="button" value="mismatch" aria-pressed="false">Carton count mismatch</button>
+        </div>
+        <noscript>With a duplicate reply, the original booking remains the only shipment. A missing or mismatched confirmation holds dispatch for review.</noscript>
+      </section>
+      <section class="demo" aria-live="polite" aria-atomic="true">
+        <p class="kicker">Order WH-1042 · 12 cartons</p>
+        <h2 id="decision">Ready to dispatch</h2>
+        <dl class="figures">
+          <div><dt>Confirmations</dt><dd id="replies">1</dd></div>
+          <div><dt>Matched bookings</dt><dd id="bookings">1</dd></div>
+          <div><dt>Exceptions</dt><dd id="exceptions">0</dd></div>
+        </dl>
+        <h3>Dispatch log</h3>
+        <ol id="events"><li>Warehouse releases 12 cartons.</li><li>Carrier confirms booking C-410 for 12 cartons.</li></ol>
+        <p id="next-step">Release the shipment against booking C-410.</p>
+      </section>
+    </div>
+    <div class="band"><section class="wrap section split"><h2>Does this happen on your shipping floor?</h2>
+      <div class="prose"><p>Start with one carrier lane. We can map who owns each exception, what evidence releases a shipment and which decisions your team can automate.</p>
+        <a class="button" href="/contact/?service=integration&amp;via=carrier-demo">Discuss your workflow →</a>
+        <div><a href="/services/integration/">Review the proposed scope</a></div>
+      </div></section></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><a class="footer-brand" href="/">Asamarix Technologies</a>
+        <a class="mail" href="mailto:inquiries@asamarix.com">inquiries@asamarix.com</a>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="/about/">About</a><a href="/partners/">Partners</a><a href="/capabilities/">Capabilities</a>
+        <a href="/trust/">Trust center</a><a href="/privacy/">Privacy</a><a href="/terms/">Site terms</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,8 @@
 const inbox = "marinoozkaya@asamarix.com";
+import { channels } from "../public/assets/channels.js";
+import { industries, resources } from "../site/catalog.mjs";
+const sources = new Set(["home", "services", "projects", "service", "credentials", "trust", "capabilities", "partners", "carrier-demo", "advisory", ...industries.map(x => x.id), ...resources.map(x => x.id)]);
+const optionalFields = ["via", "channel"];
 const maxBodyBytes = 48 * 1024;
 const fieldNames = ["kind", "name", "email", "person", "service", "timeline", "message", "cf-turnstile-response"];
 const services = new Map([
@@ -12,6 +16,9 @@ const services = new Map([
   ["integration", "Systems integration"],
   ["automation", "Workflow automation"],
   ["unsure", "Other or unsure"],
+  ["advisory", "Ongoing IT advisory"],
+  ["partner", "Partnership or referral"],
+  ["procurement", "Procurement or verification"],
 ]);
 const timelines = new Map([
   ["", "Not specified"],
@@ -24,10 +31,10 @@ const turnstileOrigin = "https://challenges.cloudflare.com";
 const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
 function headersForContact(enableForm = false, headers = new Headers()) {
-  const base = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'";
+  const base = "default-src 'none'; font-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'";
   const csp = enableForm
-    ? `${base}; form-action 'self'; script-src ${turnstileOrigin}; frame-src ${turnstileOrigin}`
-    : `${base}; form-action 'none'`;
+    ? `${base}; form-action 'self'; script-src 'self' ${turnstileOrigin}; frame-src ${turnstileOrigin}`
+    : `${base}; script-src 'self'; form-action 'none'`;
 
   headers.set("Content-Security-Policy", csp);
   headers.set("X-Content-Type-Options", "nosniff");
@@ -101,7 +108,23 @@ async function showForm(context, enabled) {
   const page = new Response(asset.body, { headers });
   if (!enabled || context.request.method === "HEAD") return page;
 
+  const params = new URL(context.request.url).searchParams;
+  const service = params.get("service");
+  const via = params.get("via"), channel = params.get("utm_source");
+  const booking = approvedBooking(context.env.BOOKING_URL);
+  const days = String(context.env.REPLY_BUSINESS_DAYS || "");
   return new HTMLRewriter()
+    .on("#service option", { element(el) {
+      if (services.has(service) && el.getAttribute("value") === service) el.setAttribute("selected", "");
+    } })
+    .on("#via", { element(el) { el.setAttribute("value", sources.has(via) ? via : ""); } })
+    .on("#channel", { element(el) { el.setAttribute("value", channels.includes(channel) ? channel : ""); } })
+    .on("#booking", { element(el) {
+      if (booking) { el.setAttribute("href", booking); el.setAttribute("rel", "noreferrer"); el.removeAttribute("hidden"); }
+    } })
+    .on("#response-window", { element(el) {
+      if (/^(?:[1-9]|10)$/.test(days)) { el.setInnerContent(`We aim to reply within ${days} business day${days === "1" ? "" : "s"}.`); el.removeAttribute("hidden"); }
+    } })
     .on("#form-offline", { element(element) { element.remove(); } })
     .on("#contact-form", { element(element) { element.removeAttribute("hidden"); } })
     .on("#contact-fields", { element(element) { element.removeAttribute("disabled"); } })
@@ -143,7 +166,7 @@ async function readBody(request) {
 
 function readFields(body) {
   const pairs = body.split("&");
-  if (pairs.length !== fieldNames.length) return null;
+  if (pairs.length < fieldNames.length || pairs.length > fieldNames.length + optionalFields.length) return null;
   const values = new Map();
   const decode = (value) => decodeURIComponent(value.replace(/\+/g, " "));
 
@@ -151,10 +174,13 @@ function readFields(body) {
     const separator = pair.indexOf("=");
     if (separator < 1) return null;
     const name = decode(pair.slice(0, separator));
-    if (!fieldNames.includes(name) || values.has(name)) return null;
+    if ((!fieldNames.includes(name) && !optionalFields.includes(name)) || values.has(name)) return null;
     values.set(name, decode(pair.slice(separator + 1)));
   }
 
+  if (!fieldNames.every(key => values.has(key))) return null;
+  const via = values.get("via") || "", channel = values.get("channel") || "";
+  if ((via && !sources.has(via)) || (channel && !channels.includes(channel))) return null;
   const kind = values.get("kind");
   const name = values.get("name").normalize("NFC");
   const person = values.get("person").normalize("NFC");
@@ -172,7 +198,7 @@ function readFields(body) {
   if (email.length > 254 || email.split("@")[0].length > 64 || singleLineControls.test(email) || !emailPattern.test(email)) return null;
   if (!message.trim() || message.length > 3000 || messageControls.test(message)) return null;
   if (!/^[A-Za-z0-9_.-]{1,2048}$/.test(token) || singleLineControls.test(token)) return null;
-  return { kind, name: name.trim(), email, person: person.trim(), service, timeline, message: message.trim(), token };
+  return { kind, name: name.trim(), email, person: person.trim(), service, timeline, message: message.trim(), token, via, channel };
 }
 
 async function postJson(url, data, token) {
@@ -208,6 +234,28 @@ async function postJson(url, data, token) {
   return response.json();
 }
 
+function approvedBooking(value) {
+  try {
+    const u = new URL(value);
+    const hosts = ["calendly.com", "cal.com", "outlook.office.com", "calendar.google.com"];
+    return u.protocol === "https:" && hosts.includes(u.hostname) && !u.port && !u.username && !u.password && !u.search && !u.hash ? u.href : null;
+  } catch { return null; }
+}
+
+// Routing is controlled exclusively by the operator. Never forward Turnstile tokens,
+// message text or IP addresses. A CRM failure must not turn accepted mail into a retry.
+async function notifyCrm(env, lead) {
+  if (!env.CRM_WEBHOOK_URL && !env.CRM_WEBHOOK_TOKEN) return;
+  try {
+    const u = new URL(env.CRM_WEBHOOK_URL);
+    if (u.protocol !== "https:" || u.username || u.password || u.search || u.hash || !env.CRM_WEBHOOK_TOKEN) throw new Error();
+    const response = await fetch(u.href, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(5000),
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.CRM_WEBHOOK_TOKEN}`, "Idempotency-Key": lead.id },
+      body: JSON.stringify(lead) });
+    if (!response.ok) throw new Error();
+  } catch { console.warn("CRM handoff incomplete. Reconcile the accepted inquiry from the business inbox.", { id: lead.id }); }
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -215,7 +263,7 @@ export async function onRequest(context) {
 
   if (request.method === "GET" || request.method === "HEAD") return showForm(context, enabled);
   if (request.method !== "POST") return result(405, "Method Unavailable", "Open the contact page to send an inquiry.");
-  if (!enabled) return result(503, "Form Unavailable", "Please email contact@asamarix.com.");
+  if (!enabled) return result(503, "Form Unavailable", "Please email inquiries@asamarix.com.");
   if (request.headers.get("Origin") !== url.origin) return result(403, "Request Blocked", "Open the contact page and try again.");
 
   const contentType = request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
@@ -245,11 +293,14 @@ export async function onRequest(context) {
 
     stage = "email-request";
     const account = env.EMAIL_ACCOUNT_ID;
+    const leadId = crypto.randomUUID();
     const delivery = await postJson(`https://api.cloudflare.com/client/v4/accounts/${account}/email/sending/send`, {
       from: env.EMAIL_FROM,
       to: inbox,
       subject: "Asamarix website consultation inquiry",
       text: [
+        `Inquiry ID: ${leadId}`,
+        `Source: ${fields.channel || "unknown"} / ${fields.via || "unspecified"}`,
         `Inquiry type: ${fields.kind}`,
         `Organization: ${fields.name || "Not specified"}`,
         `Contact email: ${fields.email}`,
@@ -264,12 +315,18 @@ export async function onRequest(context) {
     stage = "email-result";
     const accepted = delivery.result?.delivered?.includes(inbox) || delivery.result?.queued?.includes(inbox);
     if (delivery.success !== true || !accepted) throw new Error("Delivery was not accepted");
+    if (env.CRM_WEBHOOK_URL || env.CRM_WEBHOOK_TOKEN) {
+      const handoff = notifyCrm(env, { id: leadId, receivedAt: new Date().toISOString(), email: fields.email,
+        person: fields.person, organization: fields.name, service: fields.service, timeline: fields.timeline,
+        via: fields.via, channel: fields.channel });
+      if (context.waitUntil) context.waitUntil(handoff); else await handoff;
+    }
     return result(200, "Inquiry Submitted", "Your inquiry was accepted for delivery. Thank you for contacting Asamarix.");
   } catch (error) {
     console.warn("Contact submission failed", {
       stage,
       errorType: error instanceof Error ? error.name : "Unknown",
     });
-    return result(502, "Delivery Could Not Be Confirmed", "Please email contact@asamarix.com if you need to follow up.");
+    return result(502, "Delivery Could Not Be Confirmed", "Please email inquiries@asamarix.com if you need to follow up.");
   }
 }

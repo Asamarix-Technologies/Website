@@ -3,53 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact Asamarix about secure systems engineering, SaaS and application development, cybersecurity assessments, or an IT engagement.">
+  <meta name="description" content="Contact Asamarix to discuss your goals, proposed timing, consulting options and next steps.">
+  <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
   <title>Request a consultation | Asamarix Technologies</title>
+  <link rel="canonical" href="https://asamarix.com/contact/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Asamarix Technologies">
+  <meta property="og:title" content="Request a consultation | Asamarix Technologies">
+  <meta property="og:description" content="Contact Asamarix to discuss your goals, proposed timing, consulting options and next steps.">
+  <meta property="og:url" content="https://asamarix.com/contact/">
+  <meta property="og:image" content="https://asamarix.com/assets/port.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/contact.css">
+  <link rel="stylesheet" href="/assets/consulting.css">
+
+  <script type="module" src="/assets/site.js"></script>
+
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="/" aria-label="Asamarix Technologies home">
-        <span class="wordmark-crop">
-          <img src="/assets/Asamarix_Logo.png" width="576" height="384" alt="Asamarix Technologies">
-        </span>
+      <a class="identity" href="/" aria-label="Asamarix Technologies home">
+        <span class="brand-symbol"><img src="/assets/Asamarix_Logo.png" alt="" width="576" height="384"></span>
+        <span>Asamarix<small>Technologies</small></span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/about/">About</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="primary" hidden>Menu</button>
+      <nav id="primary" aria-label="Main navigation">
         <a href="/services/">Services</a>
+        <a href="/industries/">Industries</a>
         <a href="/projects/">Projects</a>
-        <a href="/contact/" aria-current="page">Contact</a>
+        <a href="/resources/">Resources</a>
+        <a href="/about/">About</a>
+        <a href="/trust/">Trust</a>
+        <a class="button" href="/contact/" aria-current="page">Get in touch <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <header class="page-intro">
       <div class="wrap">
-        <h1>Contact Asamarix</h1>
-        <p class="lede">Tell us what you need help with and what you want the engagement to accomplish.</p>
+        <h1>Discuss your project</h1>
+        <p class="lede">What needs to change, and by when? A short description is enough for a first conversation.</p>
       </div>
     </header>
     <div class="wrap section contact-layout">
       <aside class="contact-sidebar prose">
-        <h2>Before You Reach Out</h2>
-        <p>For a SaaS product or custom application, tell us who will use it, what they need to accomplish, and whether we’ll be building from scratch or working with an existing system.</p>
-        <p>For penetration testing, a general description of the application or environment is enough for a first conversation. For IT projects, share the milestone or operational problem you’re working toward.</p>
+        <h2>What happens next</h2>
+        <p>Our founder reviews your inquiry and replies by email with any questions or proposed meeting times.</p>
+        <p id="response-window" hidden></p>
+        <p>If the project fits, we agree on scope, responsibilities, timing and fees in a written proposal before work begins.</p>
+        <a id="booking" class="button" hidden>Choose a meeting time</a>
+        <h3>Prefer a call?</h3>
+        <p>Include your time zone and two suitable windows for a short introductory call. We’ll confirm a time by email.</p>
         <h3>Email</h3>
         <!--email_off--><a href="mailto:inquiries@asamarix.com">inquiries@asamarix.com</a><!--/email_off-->
         <h3>Inquiry Privacy</h3>
-        <p>We collect the contact details and project information you submit to evaluate and respond to your inquiry. Cloudflare provides the form’s spam check and email delivery. Your inquiry is sent to the Asamarix inbox for follow-up.</p>
+        <p>We collect the contact details and project information you submit to evaluate and respond to your inquiry. Cloudflare provides the form’s spam check and email delivery. We route your inquiry to Asamarix for follow-up. <a href="/privacy/">Read the privacy notice</a>.</p>
       </aside>
       <div class="form-panel consultation-panel">
-        <p id="form-offline">The online form is currently unavailable. Please use the email address on this page.</p>
+        <p id="form-offline">The form is offline. <a href="mailto:inquiries@asamarix.com">Send an email inquiry</a> with your goal and preferred timing.</p>
         <form id="contact-form" action="/contact/" method="post" accept-charset="UTF-8" hidden>
           <p class="consultation-note">All fields are required unless marked optional.</p>
           <fieldset id="contact-fields" disabled>
             <legend class="consultation-sr">Consultation inquiry</legend>
+            <input id="via" type="hidden" name="via" value="">
+            <input id="channel" type="hidden" name="channel" value="">
             <section class="consultation-section" aria-labelledby="contact-details">
               <h2 id="contact-details">Contact Details</h2>
               <div class="consultation-fields">
@@ -89,6 +111,9 @@
                     <option value="it-project-management">IT project management</option>
                     <option value="integration">Systems integration</option>
                     <option value="automation">Workflow automation</option>
+                    <option value="advisory">Ongoing IT advisory</option>
+                    <option value="partner">Partnership or referral</option>
+                    <option value="procurement">Procurement or verification</option>
                     <option value="unsure">Other or unsure</option>
                   </select>
                 </div>
@@ -103,7 +128,7 @@
                   </select>
                 </div>
                 <div class="consultation-full">
-                  <label for="message">Project goals and scope</label>
+                  <label for="message">What would you like to accomplish?</label>
                   <p class="consultation-note" id="contact-note">Leave out passwords, API keys, customer data, and confidential technical details.</p>
                   <textarea id="message" name="message" rows="5" maxlength="3000" aria-describedby="contact-note" required></textarea>
                 </div>
@@ -120,12 +145,12 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="footer-brand" href="/">Asamarix Technologies</a>
+      <div><a class="footer-brand" href="/">Asamarix Technologies</a>
+        <a class="mail" href="mailto:inquiries@asamarix.com">inquiries@asamarix.com</a>
+      </div>
       <nav aria-label="Footer navigation">
-        <a href="/">Home</a>
-        <a href="/services/">Services</a>
-        <a href="/about/">About</a>
-        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a><a href="/partners/">Partners</a><a href="/capabilities/">Capabilities</a>
+        <a href="/trust/">Trust center</a><a href="/privacy/">Privacy</a><a href="/terms/">Site terms</a>
         <a href="/contact/">Contact</a>
       </nav>
     </div>
