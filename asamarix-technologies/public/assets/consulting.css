@@ -126,7 +126,9 @@ button { cursor: pointer; }
 .resource-tools label { flex: 1; min-width: min(100%, 14rem); font-weight: 650; }
 .resource-tools :is(input, select) { display: block; margin-top: .35rem; width: 100%; height: 3rem; padding: .55rem .8rem; color: var(--navy); background: white; border: 1px solid #8195a9; border-radius: .35rem; }
 .resource-tools > :is(button,p) { padding: .55rem 0; }
-.reset { background: transparent; color: var(--blue); border: none; text-decoration: underline; }
+.reset, #share-results { background: transparent; color: var(--blue); border: none; text-decoration: underline; }
+.engagement-steps { padding-inline-start: 1.4rem; }
+.engagement-steps li + li { margin-top: .7rem; }
 .shelf { margin-block: 3.25rem; scroll-margin-top: 1.8rem; }
 .resource-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-top: 2rem; }
 .resource { border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; padding-top: 1.3rem; font-size: .98rem; }

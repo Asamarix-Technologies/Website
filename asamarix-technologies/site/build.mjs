@@ -138,6 +138,9 @@ page("/terms/", "Website terms", "Using Asamarix examples, downloads and public 
 page("/404.html", "Page unavailable", "The requested page could not be found.", content("404"));
 
 const urls = [...routes].filter(path => path !== "/404.html").sort();
+// Only HTML destinations need referral handling. Assets, PDFs and kits remain static.
+const htmlRoutes = urls.flatMap(path => path === "/" ? [path] : [path, path.slice(0, -1)]);
+write("_routes.json", JSON.stringify({ version: 1, include: htmlRoutes, exclude: [] }, null, 2) + "\n");
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

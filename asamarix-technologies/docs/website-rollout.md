@@ -34,7 +34,25 @@ The six baseline contact settings are documented in the [project README](../READ
 | `CRM_WEBHOOK_URL` | HTTPS endpoint controlled by Asamarix or its approved processor. Use a path without URL credentials, a query or a fragment. Validate the supplier and access policy first. |
 | `CRM_WEBHOOK_TOKEN` | Store as an encrypted secret. The receiver authenticates the bearer token and should accept each `Idempotency-Key` only once. Rotate it with the receiver. |
 
-The service and resource links preselect a service when known. An allowlisted `utm_source` can travel through local navigation without cookies. Supported categories are `linkedin`, `partner`, `referral`, `newsletter`, `event`, `github` and `search`. Missing attribution is recorded as unknown. Unrecognized query values, arbitrary referrers and personal identifiers are excluded. Do not tag links with customer names.
+The service and resource links preselect a service when known. The Pages middleware stamps an allowlisted `utm_source` on local page links before the browser receives the HTML. It works on an immediate click and with JavaScript disabled. Tagged responses are private and uncached. The generated `public/_routes.json` routes the site's HTML pages through Functions, including ordinary visits. Allow for that request volume in Pages usage. Asset, PDF and ZIP requests use static delivery. The standalone static preview does not run middleware.
+
+Supported categories are `linkedin`, `partner`, `referral`, `newsletter`, `event`, `github` and `search`. Missing attribution is recorded as unknown. Unrecognized query values, arbitrary referrers and personal identifiers are excluded. Do not tag links with customer names. The resource library's Copy link to results action shares the search (`q`) and service filter (`service`) without campaign tags.
+
+Before a release, open a tagged home URL with JavaScript disabled and follow its inquiry link. Confirm that the server-rendered contact form retains the approved channel and service when selected. On mobile, activate Start inquiry with the keyboard and verify focus lands on the first field. Check one resource query in a fresh tab and compare it to the original selection.
+
+### Repeat the buyer walkthroughs
+
+Use the development preview and stop at the prefilled inquiry. Run a separate provider delivery check in an isolated test environment when needed.
+
+| Buyer | Route and expected result |
+| --- | --- |
+| SaaS release owner | Follow a LinkedIn-tagged home link through Services to the testing offer. Read the release plan, open the API report, and check that the inquiry retains both the service and channel with scripts disabled. |
+| Logistics director | Open the logistics industry guide. Launch the carrier demo directly from the dispatch question. A repeated reply keeps one booking, a mismatch holds dispatch, and the inquiry selects systems integration. |
+| Business IT lead | At 390 by 844, use the mobile menu to reach the growing-business guide and choose infrastructure. The first required field fits in the first viewport and Start inquiry focuses it. |
+| Procurement reviewer | Follow Trust to the capability statement. Print to A4 and US Letter and check that each is one page. Follow the founder’s verification route to a procurement inquiry. |
+| Engineering manager | Search for web app, warehouse, carrier and API pentest. Combine the last query with the testing filter. Copy the link to a fresh tab, check the same result and open its PDF. |
+| ERP delivery partner | From a partner-tagged home link, follow Partners to the partnership inquiry. Check the service, referring section and partner channel. |
+| Buyer comparing vendors | Pause the Projects carousel for longer than one cycle, then resume. Review the labeled internal assessment and find the inquiry for comparable client work. Publish independent outcomes only with documented approval. |
 
 After Turnstile verification, the function sends the full inquiry to the existing business inbox. Only accepted mail triggers the optional CRM request. The JSON contains `id`, `receivedAt` (UTC), `person`, `email`, `organization`, `service` (display label), `timeline` (display label), `via` and `channel`. The CRM receives no free-text message, IP or challenge response. Return a 2xx response within five seconds. Redirects are rejected. If the CRM times out or rejects delivery, the visitor still receives the email confirmation. A warning records only the inquiry reference. The inbox owner can recover the handoff using that reference. There is no background retry queue.
 

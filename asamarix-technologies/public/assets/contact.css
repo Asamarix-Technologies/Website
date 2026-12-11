@@ -1,4 +1,12 @@
 /* Consultation form styles */
+.contact-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); }
+#inquiry-topic { margin-top: 1rem; font-weight: 600; }
+#kind { scroll-margin-block-start: 1rem; }
+@media (max-width: 48rem) {
+  .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .page-intro:has(+ .contact-layout) { padding-block: 1.75rem; }
+  .contact-layout.section { padding-top: 1.25rem; }
+}
 .consultation-panel #contact-form { max-width: none; }
 .consultation-panel #contact-fields { margin: 0; }
 .consultation-section { margin-top: 1.25rem; }

@@ -97,9 +97,10 @@ export function industryPage(item) {
     <section class="prose" aria-labelledby="operating-question">
       <p class="kicker"><a href="/services/${service.id}/">${service.title}</a></p>
       <h2 id="operating-question">${item.question}</h2><p>${item.scenario}</p>
+      ${item.id === "logistics" ? `<p>${more(service.link, service.example)}</p>` : ""}
       ${more(service.call, contact(service.id, item.id))}
       <details><summary>Measures and planning resources</summary>
-        <div class="prose">${list(item.measures)}${more(service.link, service.example)}
+        <div class="prose">${list(item.measures)}${item.id === "logistics" ? "" : more(service.link, service.example)}
           <p><a href="/workflow-kits/${item.resource}.zip" download>Download the workflow kit (ZIP)</a> · <a href="/services/${item.related}/">${byId(item.related).title}</a></p></div>
       </details>
     </section>
@@ -121,13 +122,20 @@ export function servicePage(item) {
     <div class="wrap section split">
       <aside class="prose"><h2>Planning guide</h2>
         <dl class="facts">
-          <dt>Typical window</dt><dd>${item.time} after scope and inputs are agreed</dd>
-          <dt>Fees</dt><dd>Written quote based on systems, stakeholders, timing and required deliverables.</dd>
+          <dt>Timing</dt><dd>${item.id === "penetration-testing" ? "Bring your release or procurement deadline. The proposal sets separate dates for testing, report delivery and the readout." : item.time + " after scope and inputs are agreed"}</dd>
+          <dt>Fees</dt><dd>${item.id === "penetration-testing" ? "The quote depends on the number of systems and user roles, access arrangements, permitted test windows, and whether you need verification after changes." : "Written quote based on systems, stakeholders, timing and required deliverables."}</dd>
           <dt>What we need from you</dt><dd>${item.starts}</dd>
         </dl>
         ${more(item.link, item.example)}
       </aside>
       <article class="prose"><h2>${item.name}</h2><p>${item.scope}</p>
+        ${item.id === "penetration-testing" ? `<h3>Planning an API assessment before release</h3>
+          <ol class="engagement-steps">
+            <li><strong>Scoping call.</strong> Bring the release date, API inventory, user roles, environment owner and the decision your sponsor needs to make.</li>
+            <li><strong>Proposal and authorization.</strong> Agree on the fee, access, test window, reporting date and escalation contact. Reserve time for repairs before the release decision.</li>
+            <li><strong>Assessment and report.</strong> We assess the agreed scope during the authorized window and deliver the report on the date in the proposal. It records evidence, business impact and coverage limits.</li>
+            <li><strong>Readout and optional retest.</strong> Engineering and business owners review priorities together. If you want verification after repairs, agree on the findings, environment, fee and retest date. The follow-up records which fixes were verified and which findings remain open.</li>
+          </ol>` : ""}
         <h3>What you receive</h3>${list(item.deliverables)}
         <h3>Scope boundaries</h3><p>${item.excludes}</p>
         <h3>After the first project</h3><p>${item.next}</p>
@@ -146,6 +154,17 @@ export function offers() {
   </section>`;
 }
 
+const resourceKeywords = {
+  "asamarix-com-pentest-report": "web app application website browser pentest retest",
+  "holosheaf-web-application-pentest-draft": "web app application SaaS tenant isolation retest",
+  "api-pentest-example": "application programming interface REST endpoints retest",
+  "network-pentest-example": "infrastructure remote access internal network retest",
+  "integration-interface-specification": "systems integration partner interfaces API handoff",
+  "systems-maintenance-runbook": "infrastructure maintenance backup rollback",
+  "facilities-bridge": "system integration reconciliation work orders",
+  "defensive-remediation-plan": "cybersecurity remediation fixes verification"
+};
+
 export function resourceIndex() {
   const groups = [
     ["assessments", "Penetration test reports", resources.filter(item => item.id.includes("pentest"))],
@@ -155,14 +174,17 @@ export function resourceIndex() {
   return intro("Resource library", "Reports, guides & working files", "Browse sample penetration test reports, interface specifications, change records and launch plans. Examples are fictional unless labeled as internal work.") + `
     <div class="wrap section">
       <div class="resource-tools" hidden>
-        <label>Search resources<input id="search" type="search" placeholder="Try “network” or “identity”"></label>
+        <label>Search resources<input id="search" type="search" maxlength="120" placeholder="Try “web app” or “carrier”"></label>
         <label>Service<select id="category"><option value="">All services</option>${services.map(s => `<option value="${s.id}">${s.title}</option>`).join("")}</select></label>
         <button type="button" class="reset">Clear filters</button>
+        <button type="button" id="share-results">Copy link to results</button>
+        <label id="manual-share" hidden>Link to these results<input type="text" readonly></label>
         <p role="status" id="match-count"></p>
+        <span role="status" id="share-status"></span>
       </div>
       ${groups.map(([id, title, rows]) => `
       <section class="shelf" id="${id}"><h2>${title}</h2><div class="resource-grid">
-        ${rows.map(item => `<article data-service="${item.service}" class="resource">
+        ${rows.map(item => `<article data-service="${item.service}" data-keywords="${resourceKeywords[item.id] || ""}" class="resource">
           ${item.cover ? `<a class="cover" href="/resources/${item.id}/" aria-label="Read the ${item.title} guide"><img loading="lazy" src="/assets/${item.coverImage}.webp" alt="" width="760" height="602"></a>` : ""}
           <p class="kicker">${item.audience}</p><h3>${item.title}</h3><p>${item.summary}</p>
           <div class="file-actions"><a href="/deliverables/${item.id}.pdf">View PDF</a>
@@ -171,6 +193,13 @@ export function resourceIndex() {
           ${item.cover ? more("Read the guide", `/resources/${item.id}/`) : more("Discuss this example", contact(item.service, item.id))}
         </article>`).join("")}
       </div></section>`).join("")}
+      <section class="shelf" id="demos"><h2>Interactive demos</h2><div class="resource-grid">
+        <article class="resource" data-service="integration" data-keywords="warehouse WMS ERP logistics shipping dispatch integration carrier handoff booking tracking">
+          <p class="kicker">Logistics operations</p><h3>Warehouse and carrier handoff</h3>
+          <p>Follow a fictional shipment through a missing reply, duplicate confirmation or carton mismatch.</p>
+          ${more("Try the carrier handoff demo", "/projects/carrier-handoff/")}
+        </article>
+      </div></section>
       <aside class="newsletter prose"><h2>Get new guides by email</h2><p>Request occasional updates from Asamarix. We’ll confirm your interest by email first.</p>
         ${more("Request guide updates", "mailto:inquiries@asamarix.com?subject=Please%20confirm%20my%20interest%20in%20guide%20updates")}</aside>
     </div>`;

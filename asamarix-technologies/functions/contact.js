@@ -114,6 +114,13 @@ async function showForm(context, enabled) {
   const booking = approvedBooking(context.env.BOOKING_URL);
   const days = String(context.env.REPLY_BUSINESS_DAYS || "");
   return new HTMLRewriter()
+    .on("#start-inquiry", { element(el) { el.removeAttribute("hidden"); } })
+    .on("#inquiry-topic", { element(el) {
+      if (services.has(service)) {
+        el.setInnerContent("Inquiry for " + services.get(service));
+        el.removeAttribute("hidden");
+      }
+    } })
     .on("#service option", { element(el) {
       if (services.has(service) && el.getAttribute("value") === service) el.setAttribute("selected", "");
     } })

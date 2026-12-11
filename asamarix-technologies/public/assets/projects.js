@@ -5,6 +5,9 @@ const projectLinks = document.querySelectorAll('.projects-heading nav a');
 const sectionLinks = document.querySelectorAll('.case-contents a');
 const controls = carousel.querySelector('.feature-controls');
 const position = document.querySelector('#slide-position');
+const rotation = document.querySelector('#project-rotation');
+let rotating = true;
+let hoveringSlide = false;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let inView = false;
 let pointerDown = false;
@@ -37,8 +40,12 @@ function showSlide(index, animate = true) {
 function scheduleRotation() {
   clearTimeout(timer);
   const keyboardFocus = carousel.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
-  position.setAttribute('aria-live', keyboardFocus ? 'polite' : 'off');
-  if (inView && track.clientWidth && !pointerDown && !keyboardFocus && !document.hidden && !reducedMotion.matches) {
+  const automatic = rotating && !reducedMotion.matches;
+  rotation.hidden = reducedMotion.matches;
+  rotation.textContent = rotating ? 'Pause rotation' : 'Resume rotation';
+  position.setAttribute('aria-live', automatic && !keyboardFocus ? 'off' : 'polite');
+  if (automatic && inView && track.clientWidth && !pointerDown && !hoveringSlide &&
+      (!keyboardFocus || document.activeElement === rotation) && !document.hidden) {
     timer = setTimeout(() => {
       showSlide(currentSlide() + 1);
       scheduleRotation();
@@ -47,6 +54,7 @@ function scheduleRotation() {
 }
 
 function step(direction) {
+  rotating = false;
   showSlide(currentSlide() + direction);
   scheduleRotation();
 }
@@ -76,6 +84,18 @@ function syncProject() {
 }
 
 document.querySelector('#previous-slide').addEventListener('click', () => step(-1));
+rotation.addEventListener('click', () => {
+  rotating = !rotating;
+  scheduleRotation();
+});
+track.addEventListener('pointerenter', event => {
+  hoveringSlide = event.pointerType === 'mouse';
+  scheduleRotation();
+});
+track.addEventListener('pointerleave', () => {
+  hoveringSlide = false;
+  scheduleRotation();
+});
 document.querySelector('#next-slide').addEventListener('click', () => step(1));
 track.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

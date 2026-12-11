@@ -57,5 +57,9 @@ test("contact renderer prefills known options and only displays approved booking
     assert.equal(readElement("#via").value, valid ? "advisory" : "");
     assert.equal(readElement("#channel").value, valid ? "github" : "");
     assert.equal(readElement("#service option", "advisory").selected, valid ? "" : undefined);
+    assert.equal(readElement("#start-inquiry").hidden, undefined);
+    const topic = readElement("#inquiry-topic");
+    assert.equal(topic.hidden, valid ? undefined : true);
+    if (valid) assert.match(topic.text, /Ongoing IT advisory/);
   }
 });
