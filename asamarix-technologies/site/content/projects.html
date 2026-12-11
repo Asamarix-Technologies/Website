@@ -1,6 +1,7 @@
     <header class="wrap projects-heading">
       <h1>Projects</h1>
       <nav aria-label="Project index">
+        <a href="#penetration-test">Internal penetration test report</a>
         <a href="#holosheaf">HoloSheaf</a>
         <a href="#website">Company Website</a>
         <a href="/projects/carrier-handoff/">Carrier handoff demo</a>
@@ -147,7 +148,8 @@
               <p>The broader suite exercises catalog reimports against existing transactions, provider failures during price refresh, and an exchange whose stock changes before acceptance. Each has a business consequence a reviewer can check. A catalog update should leave the purchase traceable. An unavailable quote should leave the holding in inventory. A stale offer should leave both collections intact. The D1 integration check also reconciles a known sale against its fee, original purchase cost, and remaining units after applying the migrations.</p>
             </section>
             <section class="prose" aria-labelledby="penetration-test">
-              <h3 id="penetration-test">Security assessment report</h3>
+              <h3 id="penetration-test">Internal penetration test report</h3>
+              <a href="/contact/?service=penetration-testing&amp;via=projects">Discuss a penetration test for your application</a>
               <p>The draft HoloSheaf Web Application Pentest Report addresses two questions a product owner needs answered before commissioning a hosted assessment. Can one customer affect another’s inventory? After account recovery or authenticator enrollment, which sessions still work? The report records observed behavior in the local application and database, with a management decision, an evidence register, and a retest record.</p>
               <h4>What the evidence establishes</h4>
               <p>The assessment used synthetic accounts, Node.js handlers, local SQLite databases, and a test substitute for recovery email. Evidence E-01 records the separation of two owners’ purchase lots. E-02 records the outcome of a repeated purchase and competing sales. E-03 and E-04 cover continuity of ownership after recovery, session revocation, and one-time use of authentication codes. The register identifies the test sources, code revision, and run date so a reviewer can trace each conclusion. All four checks met their expectations and yielded no finding to score.</p>

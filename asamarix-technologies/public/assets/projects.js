@@ -62,7 +62,8 @@ function syncProject() {
   const target = document.getElementById(location.hash.slice(1));
   const panel = target?.closest('.project-panel');
   const section = target?.closest('.case-sections > section') ?? panel?.querySelector('.case-sections > section');
-  markCurrent(projectLinks, panel?.id);
+  const directLink = target && Array.from(projectLinks).some(link => link.hash === '#' + target.id);
+  markCurrent(projectLinks, directLink ? target.id : panel?.id);
   markCurrent(sectionLinks, section?.getAttribute('aria-labelledby'));
   if (panel) {
     openedSlide = slides.findIndex(slide => slide.hash === '#' + panel.id);

@@ -1,7 +1,7 @@
 import { channels } from "./channels.js";
 
 const menu = document.querySelector(".menu");
-const mobile = matchMedia("(max-width: 63rem)");
+const mobile = matchMedia("(max-width: 76rem)");
 function closeMenu() { menu.setAttribute("aria-expanded", "false"); }
 function adapt() { menu.hidden = !mobile.matches; closeMenu(); }
 adapt();

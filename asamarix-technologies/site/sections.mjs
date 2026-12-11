@@ -30,18 +30,18 @@ export function industryCard(industry) {
 
 export function homepage() {
   const pillars = [
+    ["Security", "Test the systems your business relies on", "See what customers, staff and partners can access. Give technical owners evidence and a clear order for repairs.", "penetration-testing", "defensive-security"],
     ["Engineering", "Build software and connect systems", "Bring a SaaS product to market or connect your warehouse with a new carrier.", "secure-engineering", "integration"],
-    ["Security", "Protect business operations", "Understand which risks affect your customers, then give owners a practical plan to address them.", "defensive-security", "penetration-testing"],
     ["Advisory", "Plan changes and keep services running", "Coordinate releases, prepare for disruption and hand over to the people on call.", "it-project-management", "systems-administration"]
   ];
   return `
   <section class="mast">
     <img class="mast-photo" src="/assets/port.webp" fetchpriority="high" width="2048" height="1152" alt="">
     <div class="wrap">
-      <p class="kicker">Engineering · Security · Advisory</p>
-      <h1>Secure systems for<br>complex operations<span>.</span></h1>
-      <p class="lead">We build software, connect business systems and manage technology risk for logistics operators, SaaS teams and growing companies.</p>
-      <div class="actions">${action("Discuss a project", "/contact/?via=home")}<a class="quiet" href="/projects/">Explore our work ${arrow}</a></div>
+      <p class="kicker">Cybersecurity · Engineering · Advisory</p>
+      <h1>Penetration testing for<br>business-critical systems<span>.</span></h1>
+      <p class="lead">We test applications, APIs and networks for logistics operators, SaaS teams and growing businesses. See what’s exposed, what it means for your operations and where to start fixing it.</p>
+      <div class="actions">${action("Scope a penetration test", contact("penetration-testing", "home"))}<a class="quiet" href="/resources/#assessments">See sample reports ${arrow}</a></div>
     </div>
   </section>
   <section class="wrap section" id="find-service">
@@ -54,14 +54,14 @@ export function homepage() {
     </div>
   </section>
   <section class="band"><div class="wrap section">
-    <div class="section-title"><h2>Who we work with</h2>${more("Explore industries", "/industries/")}</div>
+    <div class="section-title"><h2>Penetration testing by industry</h2>${more("Explore industries", "/industries/")}</div>
     <div class="columns">${industries.map(industryCard).join("")}</div>
   </div></section>
   <section class="wrap section feature-proof" id="delivery">
     <img src="/assets/holosheaf-collection-recap.webp" width="1200" height="900" loading="lazy" alt="HoloSheaf collection dashboard on a laptop">
     <div class="prose"><p class="kicker">Inside an Asamarix product</p><h2>One shared catalog. Private customer records.</h2>
-    <p>HoloSheaf lets collectors use the same catalog while keeping their purchases and sales private. See how the team checked account separation and prevented a repeated purchase from counting twice.</p>
-    ${more("Read the HoloSheaf case study", "/projects/#holosheaf")}</div>
+    <p>HoloSheaf collectors share a catalog and keep separate inventories. Our internal assessment used synthetic accounts to check whether one collector could read or change another’s records. The draft shows the evidence and what still needs independent review.</p>
+    ${more("Read the internal assessment case study", "/projects/#penetration-test")}</div>
   </section>
   <section class="closing"><div class="wrap section split">
     <h2>Bring one problem to the conversation.</h2>
@@ -71,25 +71,44 @@ export function homepage() {
 }
 
 export function industryIndex() {
-  return intro("Industries", "Who we work with", "Choose the operating challenge closest to yours. Each guide pairs a first project with a way to measure the result.") +
+  return intro("Industries", "Penetration testing by industry", "A carrier booking, a customer account and a remote office each need different access controls. Choose your industry to see what to test, who needs the results and how to plan remediation.") +
     `<section class="wrap section columns">${industries.map(industryCard).join("")}</section>`;
 }
 
 export function industryPage(item) {
+  const security = item.security;
   return `<div class="band"><header class="wrap section feature-proof industry-intro">
-    <div class="prose"><a href="/industries/">All industries</a><h1>${item.title}</h1><p class="lede">${item.description}</p>
-    ${action(byId(item.service).call, contact(item.service, item.id))}</div>
+    <div class="prose"><a href="/industries/">All industries</a><h1>${security.heading}</h1><p class="lede">${security.introduction}</p>
+    ${action("Scope a penetration test", contact("penetration-testing", item.id))}</div>
     <img src="/assets/${item.photo}.webp" alt="${item.alt}" width="1100" height="700">
   </header></div>
-  <div class="wrap section split"><section class="prose"><h2>${item.question}</h2><p>${item.scenario}</p>
+  <section class="wrap section split" aria-labelledby="testing-question">
+    <div class="prose"><h2 id="testing-question">${security.question}</h2><p>${security.scope}</p>
+      ${more("See how we scope penetration tests", "/services/penetration-testing/")}</div>
+    <div class="prose"><h3>What your team receives</h3><p>${security.result}</p>
+      ${more(security.reportLabel + " (PDF)", "/deliverables/" + security.report + ".pdf")}
+      <h3>Defensive follow-up</h3><p>${security.defense}</p>
+      ${more("Explore defensive cybersecurity", "/services/defensive-security/")}</div>
+  </section>
+  <div class="band"><div class="wrap section split"><section class="prose"><h2>${item.question}</h2><p>${item.description}</p><p>${item.scenario}</p>
     <h3>Measures to agree before work starts</h3>${list(item.measures)}
     ${more("See a worked example", byId(item.service).example)}</section>
-    <section class="prose"><h2>Where to start</h2>${serviceCard(byId(item.service))}${serviceCard(byId(item.related))}
-    ${more("Explore a sample workflow kit", "/resources/" + item.resource + "/")}</section></div>`;
+    <section class="prose"><h2>Related consulting services</h2>${serviceCard(byId(item.service))}${serviceCard(byId(item.related))}
+    ${more("Explore a sample workflow kit", "/resources/" + item.resource + "/")}</section></div></div>`;
 }
 
 export function servicePage(item) {
-  return intro(`<a href="/services/">Services</a> / ${item.group}`, item.title, item.description, action(item.call, contact(item.id, "service"))) + `
+  const testingScopes = item.id === "penetration-testing" ? `
+    <section class="band"><div class="wrap section"><div class="section-title"><h2>What do you need to test?</h2></div>
+      <div class="columns">
+        <article class="prose"><h3>Web applications</h3><p>Check whether sign-in, account recovery and customer roles protect the records people use in your application.</p>
+          ${more("Sample web report (PDF)", "/deliverables/asamarix-com-pentest-report.pdf")}</article>
+        <article class="prose"><h3>APIs and partner integrations</h3><p>Assess which records a customer or partner can read or change through an API and what an incorrect permission would expose.</p>
+          ${more("Sample API report (PDF)", "/deliverables/api-pentest-example.pdf")}</article>
+        <article class="prose"><h3>Networks and remote access</h3><p>Agree on the offices, remote users and critical services in scope. Establish whether network access matches staff responsibilities.</p>
+          ${more("Sample network report (PDF)", "/deliverables/network-pentest-example.pdf")}</article>
+      </div></div></section>` : "";
+  return intro(`<a href="/services/">Services</a> / ${item.group}`, item.title, item.description, action(item.call, contact(item.id, "service"))) + testingScopes + `
     <div class="wrap section split">
       <aside class="prose"><h2>Planning guide</h2>
         <dl class="facts">
@@ -112,7 +131,7 @@ export function servicePage(item) {
 export function offers() {
   return `<section id="engagements" class="wrap section">
     <p class="kicker">Ways to work together</p><h2>Choose a starting point</h2>
-    <p class="lede">Start with a focused review, plan a project in milestones or ask about ongoing IT and security advisory support. We confirm timing and fees in a written proposal. The windows below are planning estimates.</p>
+    <p class="lede">Choose a penetration test to assess exposure, or a cybersecurity readiness review to plan improvements to access, monitoring and recovery. Engineering and IT projects can start with a focused review. Your proposal confirms timing and fees.</p>
     <div class="columns offer-list">${services.map(serviceCard).join("")}</div>
     ${more("Discuss ongoing advisory support", contact("advisory", "advisory"))}
   </section>`;
@@ -120,14 +139,14 @@ export function offers() {
 
 export function resourceIndex() {
   const groups = [
+    ["assessments", "Penetration test reports", resources.filter(item => item.id.includes("pentest"))],
     ["guides", "Workflow kits", resources.filter(item => item.cover)],
-    ["operations", "Planning & operations", resources.filter(item => !item.cover && !item.id.includes("pentest"))],
-    ["assessments", "Sample assessments", resources.filter(item => item.id.includes("pentest"))]
+    ["operations", "Planning & operations", resources.filter(item => !item.cover && !item.id.includes("pentest"))]
   ];
-  return intro("Resource library", "Guides, reports & working files", "Browse fictional examples and clearly labeled internal work. Open a PDF or download a kit without providing your email.") + `
+  return intro("Resource library", "Reports, guides & working files", "Compare sample penetration test reports for applications, APIs, networks and cloud environments. You’ll also find defensive security guides and editable workflow kits. Examples are fictional unless labeled as internal work.") + `
     <div class="wrap section">
       <div class="resource-tools" hidden>
-        <label>Search resources<input id="search" type="search" placeholder="Try “launch” or “identity”"></label>
+        <label>Search resources<input id="search" type="search" placeholder="Try “network” or “identity”"></label>
         <label>Service<select id="category"><option value="">All services</option>${services.map(s => `<option value="${s.id}">${s.title}</option>`).join("")}</select></label>
         <button type="button" class="reset">Clear filters</button>
         <p role="status" id="match-count"></p>

@@ -1,6 +1,6 @@
 # Asamarix Technologies
 
-Asamarix provides software engineering, systems integration, cybersecurity and IT advisory services for logistics operators, SaaS teams and growing businesses.
+Asamarix provides penetration testing and defensive cybersecurity for logistics operators, SaaS teams and growing businesses, alongside software engineering, systems integration and IT advisory.
 
 [Visit Asamarix](https://asamarix.com/) · [Contact the team](https://asamarix.com/contact/)
 

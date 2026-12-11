@@ -141,13 +141,15 @@ button { cursor: pointer; }
 .demo ol { padding-inline-start: 1.3rem; }
 .demo li { margin-bottom: .25rem; }
 .demo #next-step { color: #a7e2ff; }
-@media (max-width: 63rem) {
+@media (max-width: 76rem) {
   .header-inner { min-height: 4.45rem; }
   .menu:not([hidden]) { display: block; }
   #primary { flex-basis: 100%; gap: .3rem; padding-bottom: .75rem; }
   #primary .button { margin: 0; }
   .menu:not([hidden])[aria-expanded=false] + #primary { display: none; }
   .menu:not([hidden])[aria-expanded=true] + #primary { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 63rem) {
   .mast::before { background: linear-gradient(90deg, #081f36f5, #0a233cd6 40%, #1229406e); }
   .pillars { gap: 1.5rem; }
   .pillars article { padding: 0; border: none; }

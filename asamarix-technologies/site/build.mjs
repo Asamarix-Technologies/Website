@@ -25,6 +25,7 @@ function write(name, content) {
 const content = name => readFileSync(join(root, "site/content", name + ".html"), "utf8").trimEnd().replaceAll("\r\n", "\n");
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 const nav = [
+  ["services/penetration-testing", "Penetration testing"],
   ["services", "Services"], ["industries", "Industries"], ["projects", "Projects"],
   ["resources", "Resources"], ["about", "About"], ["trust", "Trust"]
 ];
@@ -49,9 +50,10 @@ function page(path, title, description, body, { style, script, photo = "port", s
   <meta property="og:url" content="${origin}${path}">
   <meta property="og:image" content="${origin}/assets/${photo}.webp">
   <meta name="twitter:card" content="summary_large_image">`;
+  const hasExactNavLink = nav.some(([key]) => path === "/" + key + "/");
   const links = nav.map(([key, label]) => {
     const base = "/" + key + "/";
-    const current = path === base ? ' aria-current="page"' : path.startsWith(base) ? ' aria-current="location"' : "";
+    const current = path === base ? ' aria-current="page"' : !hasExactNavLink && path.startsWith(base) ? ' aria-current="location"' : "";
     return `<a href="${base}"${current}>${label}</a>`;
   }).join("\n        ");
   const html = `<!doctype html>
@@ -108,14 +110,14 @@ ${body.trimEnd()}
   write(missing ? "404.html" : path.slice(1) + "index.html", html);
 }
 
-page("/", "Software, security and IT consulting for operations teams", "Asamarix builds secure software, connects warehouse and carrier systems, and helps logistics, SaaS and IT teams plan changes.", homepage(), { schema: organization });
+page("/", "Penetration testing and cybersecurity consulting", "Asamarix tests web applications, APIs and networks for logistics, SaaS and business IT teams. Explore sample reports, defensive cybersecurity and secure engineering.", homepage(), { schema: organization });
 page("/about/", "About the founder", "Meet Marino Ozkaya and learn how enterprise logistics and systems delivery shape Asamarix consulting.", content("about"));
-page("/services/", "Consulting services and engagement options", "Compare software, integration, cybersecurity and IT advisory services, initial scopes, timelines and sample deliverables.", content("services").replace("<!-- offers -->", offers()), { style: "services", script: "service-samples" });
+page("/services/", "Penetration testing, cybersecurity and consulting services", "Scope a penetration test or cybersecurity readiness review. Compare deliverables, timelines and related engineering and IT advisory services.", content("services").replace("<!-- offers -->", offers()), { style: "services", script: "service-samples" });
 page("/projects/", "Projects and product case studies", "Explore HoloSheaf, the Asamarix site and a working demonstration of a warehouse and carrier handoff.", content("projects"), { style: "projects", script: "projects", photo: "holosheaf-collection-recap" });
 page("/contact/", "Request a consultation", "Contact Asamarix to discuss your goals, proposed timing, consulting options and next steps.", content("contact"), { style: "contact" });
-page("/industries/", "Industries and teams", "Explore our consulting work for logistics operators, SaaS teams and growing businesses.", industryIndex());
+page("/industries/", "Penetration testing by industry", "Compare testing scopes, sample reports and defensive follow-up for logistics operators, SaaS product teams and growing businesses.", industryIndex());
 for (const item of industries) {
-  page(`/industries/${item.id}/`, item.title + " consulting", item.description, industryPage(item), { photo: item.photo });
+  page(`/industries/${item.id}/`, item.security.heading, item.security.introduction, industryPage(item), { photo: item.photo });
 }
 for (const service of services) {
   const path = `/services/${service.id}/`;
@@ -125,7 +127,7 @@ for (const service of services) {
     provider: { "@type": "Organization", name: organization.name, url: organization.url }
   } });
 }
-page("/resources/", "Resource library", "Browse free sample deliverables and editable workflow kits for operations, security and engineering leaders.", resourceIndex(), { script: "library" });
+page("/resources/", "Penetration test reports and resource library", "Compare sample penetration test reports and browse defensive security playbooks, planning guides and editable workflow kits.", resourceIndex(), { script: "library" });
 for (const item of resources.filter(resource => resource.cover)) {
   page(`/resources/${item.id}/`, item.title, item.summary, guide(item), { photo: item.coverImage });
 }

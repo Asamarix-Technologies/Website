@@ -1,6 +1,28 @@
 // IDs also appear in old service anchors and the consultation form. Preserve them.
 export const services = [
   {
+    id: "penetration-testing", title: "Penetration testing", group: "Security",
+    name: "Scoped penetration test", time: "Scoped individually",
+    description: "Find out whether the people who use your application, API or network can reach data or functions beyond their role. Get evidence your team can use to decide what to fix first.",
+    starts: "A high-level description of the product, intended audience and decision deadline. Keep confidential information out of the inquiry.",
+    scope: "We agree on the systems, roles and business questions to test. Written authorization sets the boundaries, testing windows, points of contact and conditions for pausing work. The report identifies what we tested, what we observed and what remains unverified.",
+    deliverables: ["Executive summary and business impact", "Prioritized findings and remediation guidance", "A walkthrough and an agreed plan for follow-up"],
+    excludes: "Remediation work and follow-up verification are included only when specified in the proposal.",
+    next: "Use the review meeting to agree on owners and decide whether to commission a follow-up.",
+    example: "/resources/#assessments", link: "Compare sample penetration test reports", call: "Scope a penetration test"
+  },
+  {
+    id: "defensive-security", title: "Defensive cybersecurity", group: "Security",
+    name: "Cybersecurity readiness review", time: "1–2 weeks",
+    description: "Give business leaders and IT owners an agreed order for reducing operational risk.",
+    starts: "A list of critical services, a named IT contact and a business owner who can prioritize disruption risks.",
+    scope: "We walk through how one business service is accessed, monitored and recovered. Your team identifies existing safeguards and agrees on the decisions that need funding or an accountable owner.",
+    deliverables: ["An executive decision brief", "A prioritized register of improvements", "Owners, verification criteria and review dates"],
+    excludes: "Implementation, continuous monitoring and certification are outside this review.",
+    next: "Schedule a remediation milestone or discuss recurring advisory reviews with your IT lead.",
+    example: "/resources/identity-assurance/", link: "Read the identity assurance guide", call: "Discuss security readiness"
+  },
+  {
     id: "integration", title: "Systems integration & automation", group: "Engineering",
     name: "Warehouse and carrier integration review", time: "1–2 weeks",
     description: "Find where orders, labels and shipping confirmations fall out of sync between your warehouse and your carrier.",
@@ -21,28 +43,6 @@ export const services = [
     excludes: "Implementation, a full code review and independent assurance are separate engagements.",
     next: "Use the backlog in your team or ask for a fixed milestone proposal for a portal, API or SaaS feature.",
     example: "/projects/#product", link: "See HoloSheaf’s architecture", call: "Discuss a software project"
-  },
-  {
-    id: "defensive-security", title: "Defensive cybersecurity", group: "Security",
-    name: "Cybersecurity readiness review", time: "1–2 weeks",
-    description: "Give business leaders and IT owners an agreed order for reducing operational risk.",
-    starts: "A list of critical services, a named IT contact and a business owner who can prioritize disruption risks.",
-    scope: "We walk through how one business service is accessed, monitored and recovered. Your team identifies existing safeguards and agrees on the decisions that need funding or an accountable owner.",
-    deliverables: ["An executive decision brief", "A prioritized register of improvements", "Owners, verification criteria and review dates"],
-    excludes: "Implementation, continuous monitoring and certification are outside this review.",
-    next: "Schedule a remediation milestone or discuss recurring advisory reviews with your IT lead.",
-    example: "/resources/identity-assurance/", link: "Read the identity assurance guide", call: "Discuss security readiness"
-  },
-  {
-    id: "penetration-testing", title: "Penetration testing", group: "Security",
-    name: "Independent assessment proposal", time: "Scoped individually",
-    description: "Get a clear proposal for an independent security assessment and a report your leadership and engineering teams can use.",
-    starts: "A high-level description of the product, intended audience and decision deadline. Keep confidential information out of the inquiry.",
-    scope: "Before an engagement, we agree on written authorization, boundaries, communication, data handling and how the results will be reviewed with your team.",
-    deliverables: ["Executive summary and business impact", "Prioritized findings and remediation guidance", "A walkthrough and an agreed plan for follow-up"],
-    excludes: "Remediation work and follow-up verification are included only when specified in the proposal.",
-    next: "Use the review meeting to agree on owners and decide whether to commission a follow-up.",
-    example: "/resources/#assessments", link: "Compare sample reports", call: "Request a proposal"
   },
   {
     id: "systems-administration", title: "IT infrastructure & operations", group: "Advisory",
@@ -71,7 +71,16 @@ export const services = [
 export const industries = [
   {
     id: "logistics", title: "Logistics & warehousing", photo: "warehouse", alt: "Loading bays at a distribution center",
-    line: "Keep warehouse orders, carrier labels and shipment records in sync.",
+    line: "Test who can view shipment details and change dispatch instructions across partner systems.",
+    security: {
+      heading: "Penetration testing for logistics and warehousing",
+      introduction: "Dispatchers, carriers and customers can share a portal while holding very different permissions. A penetration test can show whether each party can see or change only the shipments it owns.",
+      question: "Who can change a shipment after release?",
+      scope: "Choose one warehouse portal or carrier API, a dispatch role and a carrier role. Agree on which shipment details each can read, who may amend a booking and when a handoff becomes final.",
+      result: "Your operations lead can see which dispatch decisions are exposed. The integration owner receives the affected interface, evidence from the agreed scope and a check for the corrected permission.",
+      defense: "Give dispatch supervisors a named contact and an escalation procedure when a carrier account changes a booking unexpectedly.",
+      report: "api-pentest-example", reportLabel: "Sample API penetration test report"
+    },
     question: "Where did the shipment stop?",
     description: "A driver is waiting, the warehouse shows a released order and the carrier has no confirmation. We help operations and IT agree on who owns the next decision.",
     scenario: "Bring one dispatch exception to the first conversation. We’ll map where the order changed hands, which record the team trusts and what a shift supervisor needs to keep dispatch moving.",
@@ -80,7 +89,16 @@ export const industries = [
   },
   {
     id: "saas", title: "SaaS & product teams", photo: "software", alt: "Product dashboard on a workstation",
-    line: "Plan a release, protect customer data and make handover easier.",
+    line: "Check tenant separation, account recovery and API permissions before a customer rollout.",
+    security: {
+      heading: "Penetration testing for SaaS and product teams",
+      introduction: "Before onboarding a customer, your team needs to know whether each organization controls its own records. Test that boundary across the web application and API your customers use.",
+      question: "Can one customer access another customer’s records?",
+      scope: "Pick a customer journey such as inviting an administrator, exporting records or recovering an account. Define the expected behavior for two tenants and the roles that use that journey.",
+      result: "Your release owner gets a decision brief. Engineers get evidence tied to the affected role and workflow, with a criterion they can use to verify the fix.",
+      defense: "Assign an owner for privileged access reviews and decide which changes to an administrator account deserve an alert.",
+      report: "asamarix-com-pentest-report", reportLabel: "Sample web application penetration test report"
+    },
     question: "Can the next customer go live?",
     description: "A new account can change the demands on your product, from data separation to recovery and support. We help engineering leads decide what has to be ready first.",
     scenario: "Choose the journey a customer relies on most. We’ll review what changes as more organizations join, how to verify the expected behavior and how your team will support the release.",
@@ -89,7 +107,16 @@ export const industries = [
   },
   {
     id: "business-it", title: "Growing businesses", photo: "team", alt: "Colleagues planning a project around a table",
-    line: "Set IT priorities and reduce disruption with a small internal team.",
+    line: "Assess remote access and network permissions, then give a small IT team a manageable repair plan.",
+    security: {
+      heading: "Penetration testing for growing businesses",
+      introduction: "Staff, contractors and IT support may all connect remotely. A focused network penetration test helps you establish which business systems those accounts can reach.",
+      question: "What can a remote account reach on the business network?",
+      scope: "Start with one office or remote-access service, a representative user role and a business system such as payroll or shared files. Identify the access the role needs and who owns the service.",
+      result: "Leadership sees which exposure could interrupt the business. The IT lead receives a prioritized list of fixes, suggested owners and a way to check each repair.",
+      defense: "Use the results to review administrator access, agree on who owns critical alerts and plan changes around business hours.",
+      report: "network-pentest-example", reportLabel: "Sample network penetration test report"
+    },
     question: "What should IT fix first?",
     description: "When the same people handle daily support, security and change projects, leadership needs a clear order for competing requests.",
     scenario: "Start with one interruption that would stop staff from working. We’ll identify the systems behind that service, the person responsible for recovery and what needs to change before the next busy period.",

@@ -5,9 +5,11 @@ function filter() {
   const terms = search.value.trim().toLowerCase().split(/\s+/);
   let total = 0;
   for (const shelf of document.querySelectorAll(".shelf")) {
+    const subject = shelf.id === "assessments" ? "pentest penetration testing cybersecurity" : shelf.querySelector("h2").textContent;
     let count = 0;
     for (const item of shelf.querySelectorAll(".resource")) {
-      const matches = terms.every(term => item.textContent.toLowerCase().includes(term)) &&
+      const searchable = (subject + " " + item.textContent).toLowerCase();
+      const matches = terms.every(term => searchable.includes(term)) &&
         (!category.value || item.dataset.service === category.value);
       item.hidden = !matches;
       if (matches) count++;
