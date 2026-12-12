@@ -3,29 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore secure software development at Asamarix, from account isolation in HoloSheaf’s multi-user application to release and recovery decisions for our company website.">
+  <meta name="description" content="See how Asamarix builds, tests and releases secure web applications through the HoloSheaf and company website case studies.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
-  <title>Projects | Asamarix Technologies</title>
+  <title>Projects and product case studies | Asamarix Technologies</title>
+  <link rel="canonical" href="https://asamarix.com/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Asamarix Technologies">
+  <meta property="og:title" content="Projects and product case studies | Asamarix Technologies">
+  <meta property="og:description" content="See how Asamarix builds, tests and releases secure web applications through the HoloSheaf and company website case studies.">
+  <meta property="og:url" content="https://asamarix.com/projects/">
+  <meta property="og:image" content="https://asamarix.com/assets/holosheaf-collection-recap.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/projects.css">
+  <link rel="stylesheet" href="/assets/consulting.css">
+
+  <script type="module" src="/assets/site.js"></script>
   <script type="module" src="/assets/projects.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="/" aria-label="Asamarix Technologies home">
-        <span class="wordmark-crop">
-          <img src="/assets/Asamarix_Logo.png" width="576" height="384" alt="Asamarix Technologies">
-        </span>
+      <a class="identity" href="/" aria-label="Asamarix Technologies home">
+        <span class="brand-symbol"><img src="/assets/Asamarix_Logo.png" alt="" width="114" height="76"></span>
+        <span>Asamarix<small>Technologies</small></span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/about/">About</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="primary" hidden>Menu</button>
+      <nav id="primary" aria-label="Main navigation">
         <a href="/services/">Services</a>
+        <a href="/industries/">Industries</a>
         <a href="/projects/" aria-current="page">Projects</a>
-        <a href="/contact/">Contact</a>
+        <a href="/resources/">Resources</a>
+        <a href="/about/">About</a>
+        <a href="/trust/">Trust</a>
+        <a class="button" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -35,6 +49,7 @@
       <nav aria-label="Project index">
         <a href="#holosheaf">HoloSheaf</a>
         <a href="#website">Company Website</a>
+        <a href="#penetration-test">Internal penetration test report</a>
       </nav>
     </header>
     <section id="featured-projects" class="case-hero" aria-label="Featured projects" aria-roledescription="carousel" tabindex="-1">
@@ -42,7 +57,7 @@
         <div class="project-slides" id="project-slides" role="group" aria-label="Project slides">
           <a class="feature-slide" href="#holosheaf" aria-label="Read the HoloSheaf case study">
             <div class="feature-copy">
-              <p class="eyebrow">Secure web application · Public alpha</p>
+              <p class="eyebrow">Asamarix product · Public alpha</p>
               <h2 id="feature-holosheaf">HoloSheaf</h2>
               <p class="lede">HoloSheaf gives each user a private inventory and transaction history. Asamarix built ownership checks into the API and database, then made account isolation and competing writes part of the tests that run before each alpha deployment.</p>
               <span class="button case-link">Read case study</span>
@@ -53,14 +68,14 @@
           </a>
           <a class="feature-slide" href="#website" aria-label="Read the Company Website case study">
             <div class="feature-copy">
-              <p class="eyebrow">Web engineering · Cloudflare Pages</p>
+              <p class="eyebrow">Internal project · Cloudflare Pages</p>
               <h2 id="feature-website">Company Website</h2>
               <p class="lede">Asamarix publishes its consulting work as static pages. A dedicated contact function verifies each inquiry before delivering it to the team’s inbox.</p>
               <span class="button case-link">Read case study</span>
             </div>
             <figure class="project-preview">
               <figcaption>asamarix.com</figcaption>
-              <img src="/assets/asamarix-homepage.webp" width="1080" height="700" alt="Asamarix homepage with the consulting services introduction and Discuss an Engagement button.">
+              <img src="/assets/asamarix-homepage.webp" width="1080" height="700" alt="Asamarix homepage introducing its security, engineering and advisory services.">
             </figure>
           </a>
         </div>
@@ -68,15 +83,19 @@
           <button type="button" id="previous-slide" aria-controls="project-slides" aria-label="Previous project"><span aria-hidden="true"></span></button>
           <button type="button" id="next-slide" aria-controls="project-slides" aria-label="Next project"><span aria-hidden="true"></span></button>
           <span id="slide-position" aria-live="off"></span>
+          <button type="button" id="project-rotation" aria-controls="project-slides">Pause rotation</button>
         </div>
       </div>
     </section>
     <section class="wrap project-intro" aria-labelledby="project-focus">
       <div class="prose">
         <h2 id="project-focus">The work we take on</h2>
-        <p class="lede">Asamarix engineers secure software and helps teams protect the systems they depend on. Our founder-led cybersecurity and IT consultancy works across the life of a system, from the first design decisions to the day someone has to restore service.</p>
+        <p class="lede">Asamarix builds secure applications and helps teams test, release and operate them. Our case studies show how we decide who can see a customer record and how a prospective client can reach us if an email provider goes offline.</p>
         <p>We start with the people who use and support the service. What would an outage stop? Who can approve a change? How will the team know that a fix worked? Their answers shape what we test, which problems we tackle first, and what we hand over.</p>
         <a href="/services/">Explore our services and sample deliverables</a>
+        <h3>Shortlisting suppliers?</h3>
+        <p>HoloSheaf and this website are Asamarix projects. Our <a href="/resources/">sample reports and workflow kits</a> show the kinds of records a client can take into a release review. If you need a comparable client reference, tell us the industry, scope and evidence you need. We’ll confirm what can be shared with the client’s permission.</p>
+        <a href="/contact/?service=procurement&amp;via=projects">Ask about comparable client work</a>
       </div>
       <div class="prose">
         <h3>Design and build secure SaaS products and applications</h3>
@@ -145,7 +164,7 @@
               <p>Account verification and password recovery use purpose-specific, expiring tokens that can be consumed once. The account keeps a stable identifier across password changes. Resetting the password revokes earlier sessions while preserving ownership and an enrolled second factor. Authenticator secrets are encrypted, and one-time recovery codes are stored as hashes. The acceptance test includes signing in again and checking the original account’s holdings.</p>
               <h4>Planning for a database fault</h4>
               <p>The operations guide calls for recording the release revision and a database recovery point before a migration. It describes how to rehearse a restore in a separate database, check row counts and foreign keys, and reconcile a known purchase, sale, and portfolio. For an incident, the release owner has a further decision to make. Restoring a shared database rewinds every account, so the guide calls for restricting writes and accounting for legitimate trades made after the chosen recovery point.</p>
-              <a href="/contact/">Discuss a secure application project</a>
+              <a href="/contact/?service=secure-engineering&amp;via=projects">Discuss a secure application project</a>
             </section>
             <section class="prose" aria-labelledby="delivery">
               <h3 id="delivery">CI/CD and release controls</h3>
@@ -175,7 +194,8 @@
               <p>The broader suite exercises catalog reimports against existing transactions, provider failures during price refresh, and an exchange whose stock changes before acceptance. Each has a business consequence a reviewer can check. A catalog update should leave the purchase traceable. An unavailable quote should leave the holding in inventory. A stale offer should leave both collections intact. The D1 integration check also reconciles a known sale against its fee, original purchase cost, and remaining units after applying the migrations.</p>
             </section>
             <section class="prose" aria-labelledby="penetration-test">
-              <h3 id="penetration-test">Security assessment report</h3>
+              <h3 id="penetration-test">Internal penetration test report</h3>
+              <a href="/contact/?service=penetration-testing&amp;via=projects">Discuss a penetration test for your application</a>
               <p>The draft HoloSheaf Web Application Pentest Report addresses two questions a product owner needs answered before commissioning a hosted assessment. Can one customer affect another’s inventory? After account recovery or authenticator enrollment, which sessions still work? The report records observed behavior in the local application and database, with a management decision, an evidence register, and a retest record.</p>
               <h4>What the evidence establishes</h4>
               <p>The assessment used synthetic accounts, Node.js handlers, local SQLite databases, and a test substitute for recovery email. Evidence E-01 records the separation of two owners’ purchase lots. E-02 records the outcome of a repeated purchase and competing sales. E-03 and E-04 cover continuity of ownership after recovery, session revocation, and one-time use of authentication codes. The register identifies the test sources, code revision, and run date so a reviewer can trace each conclusion. All four checks met their expectations and yielded no finding to score.</p>
@@ -244,7 +264,7 @@
             </section>
             <section class="prose" aria-labelledby="website-maintenance">
               <h3 id="website-maintenance">Maintenance and handover</h3>
-              <p>Common updates have a small, predictable scope. Editors can change a service description in HTML, use the shared stylesheet for a site-wide style change, and preview the result without a frontend build step. Mail delivery settings stay in the hosting environment.</p>
+              <p>Common updates have a small, predictable scope. Editors update the source catalog, regenerate static HTML and check the preview before release. Mail delivery settings stay in the hosting environment.</p>
               <h4>Keeping published reports usable</h4>
               <p>The repository includes editable templates and a generator for the public sample reports. A maintainer can revise the source, regenerate the PDF, and check its tables, links, and page breaks before publishing. Redirects preserve older assessment links, and the site serves PDFs inline so a client can read the document directly in their browser.</p>
             </section>
@@ -261,12 +281,12 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="footer-brand" href="/">Asamarix Technologies</a>
+      <div><a class="footer-brand" href="/">Asamarix Technologies</a>
+        <a class="mail" href="mailto:inquiries@asamarix.com">inquiries@asamarix.com</a>
+      </div>
       <nav aria-label="Footer navigation">
-        <a href="/">Home</a>
-        <a href="/services/">Services</a>
-        <a href="/about/">About</a>
-        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a><a href="/partners/">Partners</a><a href="/capabilities/">Capabilities</a>
+        <a href="/trust/">Trust center</a><a href="/privacy/">Privacy</a><a href="/terms/">Site terms</a>
         <a href="/contact/">Contact</a>
       </nav>
     </div>

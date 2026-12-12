@@ -1,6 +1,6 @@
 # Asamarix Technologies website
 
-Beta V1.22. The public site uses static HTML and CSS. A Cloudflare Pages Function handles the contact form and validates Turnstile before submitting plain-text email through Cloudflare Email Sending.
+This is the source for the Asamarix Technologies consulting website. The published pages are generated locally from editable content and served as static HTML. See [the rollout guide and audit crosswalk](docs/website-rollout.md) for release, contact integrations and measurement. A Cloudflare Pages Function handles the contact form and validates Turnstile before submitting plain-text email through Cloudflare Email Sending.
 
 ## Repository layout
 
@@ -12,11 +12,13 @@ Beta V1.22. The public site uses static HTML and CSS. A Cloudflare Pages Functio
 | `docs/deliverables.json` | Source content for the nine public examples |
 | `docs/build_deliverables.py` | Local PDF generator |
 | `functions/contact.js` | Contact page activation, submission validation and delivery |
-| `tests/contact.test.mjs` | Local contact regression tests with mocked providers |
+| `site/` | Editable page content, shared layout, catalog and static generator |
+| `ops/` | Offline sales metrics and a synthetic example |
+| `tests/` | Generated content, local links, contact handoff and reporting checks |
 
 ## Local preview and tests
 
-From the repository root, start a static preview and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+From the asamarix-technologies project directory, run `node site/build.mjs`, then start a static preview and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory public
@@ -27,16 +29,13 @@ The static server shows the contact email fallback. Test the live form on a Clou
 Run the contact regression tests with Node.js 22 or newer. The tests use synthetic data and mock all provider calls.
 
 ```sh
-node --test tests/contact.test.mjs
+node site/build.mjs --check
+node --test
 ```
 
-## Deploy Beta V1.22
+## Preview and release
 
-1. Merge the archive contents into the existing repository root on the preview branch. Commit the changes and push the branch. Use `public` as the Pages build output and keep `functions/` at the repo root.
-2. Review Services, Projects, About and Contact on preview. Open the PDFs and confirm the browser viewer loads them. Cloudflare Pages serves them inline and redirects the old `/projects/sample-assessment/` URL to the new PDF. If you are merging the ZIP into an existing checkout, remove the obsolete `public/projects/sample-assessment/index.html` from that checkout. Check the site at phone width and with keyboard navigation. Confirm the services dropdown includes penetration testing, defensive cybersecurity, systems administration and IT project management.
-3. Before publishing the About page, verify the active OSCP+ designation, KLCP, the Vault Breach role, and the exact degree names. Confirm the M.S. status is current. Add official badge URLs when available. Restore PenTest+, Oracle SQL, the doctorate, the cybersecurity management degree and the Temple degree only once their exact names and statuses are confirmed. List any current studies separately from awarded credentials.
-4. Merge the reviewed commit to the production branch. Check the home, contact and missing-page responses on `https://asamarix.com`. Home should serve the static CSP, contact should serve its Turnstile-specific CSP and `Cache-Control: no-store`, and the unknown path should return 404. Confirm production is indexable and links in public profiles point to the production domain.
-5. Submit one ordinary inquiry on production and confirm receipt in the form’s configured destination. Separately send an email to `contact@asamarix.com` to verify the public email path. The form sends to the internal inbox defined in `functions/contact.js`; the public address is shown on the Contact page.
+Use the [release checklist](docs/website-rollout.md#release-from-a-checkout). Review on dev first and verify the public inquiries@asamarix.com alias with the mailbox owner. Recheck founder credential names and current status, privacy wording and any proposed commitments before production.
 
 ## Cloudflare settings
 
@@ -91,6 +90,7 @@ python docs/build_deliverables.py
 
 Open the regenerated files before committing. Review the longest finding, chart labels, source links and printed page numbers. If content no longer fits, split the section into another page in the source.
  
-## Future Projects
+## Additional guides
 
-The sample report uses fictional findings and synthetic context. Add any carrier integration reliability demo as a separate project, then link its case study from the site when it is ready.
+- [Client evidence and outreach](docs/client-evidence.md)
+- [Website asset credits](docs/site-assets.md)
