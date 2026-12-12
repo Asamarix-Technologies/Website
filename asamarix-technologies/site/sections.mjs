@@ -88,7 +88,7 @@ export function industryPage(item) {
   return `<div class="band"><header class="wrap section feature-proof industry-intro">
     <div class="prose"><a href="/industries/">All industries</a><h1>${item.title}</h1><p class="lede">${item.description}</p>
     ${action("Discuss your project", "/contact/?via=" + item.id)}</div>
-    <img src="/assets/${item.photo}.webp" alt="${item.alt}" width="1100" height="700">
+    <img src="/assets/${item.photo}.webp" alt="${item.alt}" width="275" height="175">
   </header></div>
   <div class="wrap section split industry-options">
     <section class="prose" aria-labelledby="testing-question">
