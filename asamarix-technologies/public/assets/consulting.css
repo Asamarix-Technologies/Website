@@ -89,6 +89,16 @@ button { cursor: pointer; }
 .market h3 { margin-block: 1.2rem .6rem; }
 .market h3 span, .offer h3 span { color: var(--blue); }
 .market img, .feature-proof img { width: 100%; height: auto; display: block; border-radius: .55rem; }
+.market img, .industry-intro img { aspect-ratio: 11 / 7; object-fit: cover; }
+.audience-overview { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.audience-overview > img { display: block; width: 100%; height: auto; border-radius: .55rem; }
+.audience-links a { display: block; padding-block: 1.15rem; color: var(--navy); text-decoration: none; border-top: 1px solid var(--line); }
+.audience-links a:last-child { border-bottom: 1px solid var(--line); }
+.audience-links h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: clamp(1.25rem, 1.7vw, 1.55rem); }
+.audience-links h3 span { color: var(--blue); }
+.audience-links a:is(:hover, :focus-visible) h3 { text-decoration: underline; }
+.audience-links p { margin-top: .4rem; }
+.industry-example { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 2.5rem; }
 .feature-proof { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
 .feature-proof h1 { font-size: clamp(2.45rem, 4.2vw, 3.7rem); }
 .feature-proof > * { min-width: 0; }
@@ -164,7 +174,7 @@ button { cursor: pointer; }
 }
 @media (max-width: 48rem) {
   .wrap { width: calc(100% - 2.6rem); }
-  .columns, .feature-proof { grid-template-columns: minmax(0, 1fr); }
+  .columns, .feature-proof, .audience-overview { grid-template-columns: minmax(0, 1fr); }
   .mast .wrap { padding-block: 4.2rem; }
   .mast h1 { font-size: clamp(2.35rem, 8.8vw, 3.9rem); }
   .mast .lead { font-size: 1.06rem; }

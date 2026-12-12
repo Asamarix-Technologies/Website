@@ -5,7 +5,7 @@ import { onRequest } from "../functions/_middleware.js";
 
 const origin = "https://website.example";
 const request = source => new Request(origin + "/services/?utm_source=" + source);
-test("only the 26 buyer page paths and their slash variants enter the Functions router", () => {
+test("only the buyer page paths and their slash variants enter the Functions router", () => {
   const config = JSON.parse(readFileSync(new URL("../public/_routes.json", import.meta.url)));
   const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   const pages = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname);

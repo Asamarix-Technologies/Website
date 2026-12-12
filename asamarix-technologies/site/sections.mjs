@@ -1,6 +1,7 @@
 import { industries, resources, services } from "./catalog.mjs";
 
 const byId = (id) => services.find(service => service.id === id);
+const featuredIndustries = industries.filter(industry => industry.id !== "logistics");
 const arrow = '<span aria-hidden="true">→</span>';
 export const contact = (service, via) => `/contact/?service=${service}&amp;via=${via}`;
 const action = (label, href) => `<a class="button" href="${href}">${label} ${arrow}</a>`;
@@ -31,16 +32,16 @@ export function industryCard(industry) {
 export function homepage() {
   const pillars = [
     ["Security", "Test the systems your business relies on", "See what customers, staff and partners can access. Give technical owners evidence and a clear order for repairs.", "penetration-testing", "defensive-security"],
-    ["Engineering", "Build software and connect systems", "Bring a SaaS product to market or connect your warehouse with a new carrier.", "secure-engineering", "integration"],
+    ["Engineering", "Build software and connect systems", "Launch a customer portal, add a tenant to a SaaS product or connect a service desk to the tools your staff already use.", "secure-engineering", "integration"],
     ["Advisory", "Plan changes and keep services running", "Coordinate releases, prepare for disruption and hand over to the people on call.", "it-project-management", "systems-administration"]
   ];
   return `
   <section class="mast">
-    <img class="mast-photo" src="/assets/port.webp" fetchpriority="high" width="2048" height="1152" alt="">
+    <img class="mast-photo" src="/assets/systems-workspace.webp" fetchpriority="high" width="1939" height="811" alt="">
     <div class="wrap">
       <p class="kicker">Cybersecurity · Engineering · Advisory</p>
-      <h1>Secure systems for<br>complex operations<span>.</span></h1>
-      <p class="lead">We run penetration tests, build software and connect the systems that logistics operators, SaaS teams and growing businesses rely on.</p>
+      <h1>Secure applications.<br>Reliable systems<span>.</span></h1>
+      <p class="lead">We test applications and networks, build SaaS products and client portals, and help IT teams keep essential business services available.</p>
       <div class="actions">${action("Discuss a project", "/contact/?via=home")}<a class="quiet" href="/services/">Explore our services ${arrow}</a></div>
     </div>
   </section>
@@ -54,8 +55,11 @@ export function homepage() {
     </div>
   </section>
   <section class="band"><div class="wrap section">
-    <div class="section-title"><h2>Who we work with</h2>${more("Explore industries", "/industries/")}</div>
-    <div class="columns">${industries.map(industryCard).join("")}</div>
+    <div class="section-title"><h2>Where we can help</h2>${more("Explore industries", "/industries/")}</div>
+    <div class="audience-overview">
+      <img src="/assets/team.webp" width="1100" height="700" loading="lazy" alt="Colleagues reviewing a project together">
+      <div class="audience-links">${featuredIndustries.map(item => `<a href="/industries/${item.id}/"><h3>${item.title} ${arrow}</h3><p>${item.line}</p></a>`).join("")}</div>
+    </div>
   </div></section>
   <section class="wrap section feature-proof" id="delivery">
     <img src="/assets/holosheaf-collection-recap.webp" width="1200" height="900" loading="lazy" alt="HoloSheaf collection dashboard on a laptop">
@@ -71,8 +75,11 @@ export function homepage() {
 }
 
 export function industryIndex() {
-  return intro("Industries", "Who we work with", "Explore how we help logistics operators connect with carriers, product teams bring customers onto a shared platform, and growing businesses manage secure, dependable IT.") +
-    `<section class="wrap section columns">${industries.map(industryCard).join("")}</section>`;
+  return intro("Industries", "Who we work with", "A software release, a client approval and an IT outage each call for a different starting point. Explore the security, engineering and advisory work that fits your team.") +
+    `<div class="wrap section">
+      <div class="columns">${featuredIndustries.map(industryCard).join("")}</div>
+      <p class="industry-example">For an example from our logistics background, explore the <a href="/industries/logistics/">warehouse and carrier integration guide</a>.</p>
+    </div>`;
 }
 
 export function industryPage(item) {
@@ -97,10 +104,10 @@ export function industryPage(item) {
     <section class="prose" aria-labelledby="operating-question">
       <p class="kicker"><a href="/services/${service.id}/">${service.title}</a></p>
       <h2 id="operating-question">${item.question}</h2><p>${item.scenario}</p>
-      ${item.id === "logistics" ? `<p>${more(service.link, service.example)}</p>` : ""}
+      ${item.id === "logistics" ? `<p>${more("Try the carrier handoff demo", "/projects/carrier-handoff/")}</p>` : ""}
       ${more(service.call, contact(service.id, item.id))}
       <details><summary>Measures and planning resources</summary>
-        <div class="prose">${list(item.measures)}${item.id === "logistics" ? "" : more(service.link, service.example)}
+        <div class="prose">${list(item.measures)}${more(service.link, service.example)}
           <p><a href="/workflow-kits/${item.resource}.zip" download>Download the workflow kit (ZIP)</a> · <a href="/services/${item.related}/">${byId(item.related).title}</a></p></div>
       </details>
     </section>
@@ -174,7 +181,7 @@ export function resourceIndex() {
   return intro("Resource library", "Reports, guides & working files", "Browse sample penetration test reports, interface specifications, change records and launch plans. Examples are fictional unless labeled as internal work.") + `
     <div class="wrap section">
       <div class="resource-tools" hidden>
-        <label>Search resources<input id="search" type="search" maxlength="120" placeholder="Try “web app” or “carrier”"></label>
+        <label>Search resources<input id="search" type="search" maxlength="120" placeholder="Try “web app” or “integration”"></label>
         <label>Service<select id="category"><option value="">All services</option>${services.map(s => `<option value="${s.id}">${s.title}</option>`).join("")}</select></label>
         <button type="button" class="reset">Clear filters</button>
         <button type="button" id="share-results">Copy link to results</button>

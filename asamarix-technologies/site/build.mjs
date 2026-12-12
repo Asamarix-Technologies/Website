@@ -35,7 +35,7 @@ const organization = {
   sameAs: ["https://github.com/Asamarix-Technologies"]
 };
 
-function page(path, title, description, body, { style, script, photo = "port", schema } = {}) {
+function page(path, title, description, body, { style, script, photo = "systems-workspace", schema } = {}) {
   const home = path === "/";
   const missing = path === "/404.html";
   if (routes.has(path)) throw new Error(`Duplicate path ${path}`);
@@ -108,12 +108,12 @@ ${body.trimEnd()}
   write(missing ? "404.html" : path.slice(1) + "index.html", html);
 }
 
-page("/", "Cybersecurity, software engineering and IT consulting", "Asamarix provides penetration testing, software development, systems integration and IT advisory for logistics operators, SaaS teams and growing businesses.", homepage(), { schema: organization });
-page("/about/", "About the founder", "Meet Marino Ozkaya and learn how enterprise logistics and systems delivery shape Asamarix consulting.", content("about"));
+page("/", "Cybersecurity, software engineering and IT consulting", "Asamarix builds secure applications, tests software and networks, and helps product, professional services and internal IT teams connect and maintain business systems.", homepage(), { schema: organization });
+page("/about/", "About the founder", "Meet Marino Ozkaya and learn how his experience in cybersecurity, enterprise integration and international technology rollouts shapes Asamarix consulting.", content("about"), { photo: "founder-portrait" });
 page("/services/", "Security, engineering and IT advisory services", "Compare penetration testing, defensive cybersecurity, software engineering, systems integration and IT consulting scopes, deliverables and timelines.", content("services").replace("<!-- offers -->", offers()), { style: "services", script: "service-samples" });
-page("/projects/", "Projects and product case studies", "Explore HoloSheaf, the Asamarix site and a working demonstration of a warehouse and carrier handoff.", content("projects"), { style: "projects", script: "projects", photo: "holosheaf-collection-recap" });
+page("/projects/", "Projects and product case studies", "See how Asamarix builds, tests and releases secure web applications through the HoloSheaf and company website case studies.", content("projects"), { style: "projects", script: "projects", photo: "holosheaf-collection-recap" });
 page("/contact/", "Request a consultation", "Contact Asamarix to discuss your goals, proposed timing, consulting options and next steps.", content("contact"), { style: "contact" });
-page("/industries/", "Industries we serve", "Explore security, software and operations consulting for logistics, SaaS and growing businesses, with sample engagements for each industry.", industryIndex());
+page("/industries/", "Industries we serve", "Explore security assessments, client portals, integration and IT operations for SaaS teams, professional services firms and internal IT teams.", industryIndex());
 for (const item of industries) {
   page(`/industries/${item.id}/`, item.title, item.description, industryPage(item), { photo: item.photo });
 }

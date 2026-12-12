@@ -24,14 +24,14 @@ export const services = [
   },
   {
     id: "integration", title: "Systems integration & automation", group: "Engineering",
-    name: "Warehouse and carrier integration review", time: "1–2 weeks",
-    description: "Find where orders, labels and shipping confirmations fall out of sync between your warehouse and your carrier.",
-    starts: "A recent example of a delayed shipment, duplicate label or missing confirmation, plus an owner for each system.",
-    scope: "We follow one order flow from release to dispatch with your operations and integration leads. We identify which system owns each status and what the shift team should do when a reply is late.",
+    name: "Business systems integration review", time: "1–2 weeks",
+    description: "Connect the applications your staff use to serve customers. Start with a handoff that takes manual work, such as copying an approved client request from a portal into a service desk.",
+    starts: "One workflow, a sample record with sensitive details removed and someone who knows each application.",
+    scope: "We follow one record across the two systems. With the people who use it, we agree which system owns each field, who may approve a change and how staff can tell whether a request arrived. We work through a missing reply and a repeated submission before specifying the automation.",
     deliverables: ["A map of one interface and its owners", "An exception and reconciliation checklist", "A prioritized change list with acceptance criteria"],
-    excludes: "Production code, additional carriers and partner onboarding are quoted separately.",
-    next: "Commission a pilot for one carrier, then extend the proven workflow to other lanes.",
-    example: "/projects/carrier-handoff/", link: "Try the carrier handoff demo", call: "Discuss an integration"
+    excludes: "The proposal covers one workflow. We quote implementation and additional interfaces separately.",
+    next: "Use the specification to pilot the workflow, reconcile the first records and agree when staff can retire the manual step.",
+    example: "/resources/facilities-bridge/", link: "See a worked service-desk integration", call: "Discuss an integration"
   },
   {
     id: "secure-engineering", title: "Secure software development", group: "Engineering",
@@ -102,7 +102,23 @@ export const industries = [
     service: "secure-engineering", related: "defensive-security", resource: "identity-assurance"
   },
   {
-    id: "business-it", title: "Growing businesses", photo: "team", alt: "Colleagues planning a project around a table",
+    id: "professional-services", title: "Professional services", photo: "team", alt: "Colleagues planning a project around a table",
+    line: "Give clients a secure place to share files and let staff carry an approved request into the tools they already use.",
+    security: {
+      question: "Who can open a client’s files?",
+      scope: "Choose one client portal and the roles that use it. Agree on what the client, the assigned adviser and a colleague covering an absence should each be able to read or approve.",
+      result: "The practice lead receives the business impact. The application owner receives the affected workflow, the expected access rule and a check to repeat after a repair.",
+      defense: "Give each engagement an access owner who can review temporary cover and remove access when the engagement closes.",
+      report: "asamarix-com-pentest-report", reportLabel: "Sample web application assessment"
+    },
+    question: "What happens after the client approves the work?",
+    description: "Consultancies, agencies and other client-service firms handle working files, approvals and deadlines across several tools. We can help you protect client records and move requests from intake to the team doing the work.",
+    scenario: "Choose a request someone enters twice today. Trace it from portal approval to a service ticket or project record. Agree who owns the next step, how the client sees progress and what staff should do if confirmation is delayed.",
+    measures: ["Time from approval to assignment", "Requests staff have to re-enter", "Client access still active after an engagement closes"],
+    service: "integration", related: "secure-engineering", resource: "facilities-bridge"
+  },
+  {
+    id: "business-it", title: "Business IT teams", photo: "systems-workspace", alt: "Application design on an engineering workstation",
     line: "Set IT priorities, review remote access and plan for interruptions to everyday work.",
     security: {
       question: "What can a remote account reach on the business network?",

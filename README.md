@@ -1,12 +1,11 @@
 # Asamarix Technologies
 
-Asamarix provides penetration testing and defensive cybersecurity for logistics operators, SaaS teams and growing businesses, alongside software engineering, systems integration and IT advisory.
+Asamarix builds secure applications, tests software and networks, and helps product teams, professional services firms and internal IT teams connect and maintain their business systems.
 
 [Visit Asamarix](https://asamarix.com/) · [Contact the team](https://asamarix.com/contact/)
 
 ## Explore the work
 
-- [Carrier handoff demonstration](asamarix-technologies/site/content/carrier.html) shows how a dispatch team handles missing, repeated and mismatched carrier confirmations using fictional data.
 - [Project case studies](asamarix-technologies/site/content/projects.html) describe HoloSheaf and the company website, including the limits of the available evidence.
 - [Sample deliverables](asamarix-technologies/public/deliverables/) and [workflow kits](asamarix-technologies/public/workflow-kits/) illustrate what a project team can use when making a delivery decision.
 
