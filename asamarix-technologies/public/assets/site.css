@@ -132,6 +132,9 @@ p { color: var(--slate); }
 .role { color: var(--blue-dark); font-weight: 650; }
 .credentials { padding-left: 1.25rem; }
 .credentials li + li { margin-top: .2rem; }
+.cert-badge { display: inline-flex; align-items: center; vertical-align: middle; max-width: 100%; gap: .5rem; }
+/* Credly's thumbnails have wide white margins around the centered badge. */
+.cert-badge img { flex: none; width: 3rem; height: 3rem; object-fit: cover; }
 
 .contact-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
 .form-panel { min-width: 0; background: #f8fbfe; }
